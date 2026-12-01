@@ -13677,6 +13677,101 @@
             }
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "Contexts (beta)"
+        ],
+        "summary": "Delete context",
+        "description": "Delete a context by kind and key. Deletion is asynchronous: a \u0060202\u0060 means the delete was accepted, and the context\u0027s data is removed from every table shortly after.",
+        "operationId": "DeleteContext",
+        "parameters": [
+          {
+            "name": "projectKey",
+            "in": "path",
+            "description": "The project key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The project key"
+            }
+          },
+          {
+            "name": "environmentKey",
+            "in": "path",
+            "description": "The environment key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The environment key"
+            }
+          },
+          {
+            "name": "contextKind",
+            "in": "path",
+            "description": "The context kind. Multi-contexts are not stored, so delete each single context.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The context kind. Multi-contexts are not stored, so delete each single context."
+            }
+          },
+          {
+            "name": "contextKey",
+            "in": "path",
+            "description": "The context key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The context key"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Delete accepted"
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorRep"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorRep"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenErrorRep"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorRep"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v2/projects/{projectKey}/environments/{environmentKey}/experiments": {
@@ -92978,6 +93073,10 @@
     {
       "name": "Contexts",
       "description": "\nContexts are people, services, machines, or other resources that encounter feature flags in your product. Contexts are identified by their \u0060kind\u0060, which describes the type of resources encountering flags, and by their \u0060key\u0060. Each unique combination of one or more contexts that have encountered a feature flag in your product is called a context instance.\n\nWhen you use the LaunchDarkly SDK to evaluate a flag, you provide a context to that call. LaunchDarkly records the key and attributes of each context. You can view these in the LaunchDarkly user interface from the **Contexts** list, or use the Context APIs. To learn more, read [Contexts](https://launchdarkly.com/docs/home/observability/contexts).\n\nLaunchDarkly provides APIs for you to:\n\n* retrieve contexts and context attribute names and values\n* search for contexts\n* fetch context kinds\n* create and update context kinds\n\nTo learn more about context kinds, read [Context kinds](https://launchdarkly.com/docs/home/observability/context-kinds).\n\nContexts are always scoped within a project and an environment. Each environment has its own set of context records. Context records reflect the contexts that LaunchDarkly has received within the last 30 days.\n\nSome of the endpoints in the contexts API accept an application ID. The application ID is returned as the \u0060applicationId\u0060 field of each element in the \u0060items\u0060 array of the [Get contexts](https://launchdarkly.com/docs/api/contexts/get-contexts) response. By default, the application ID is set to the SDK you are using. In the LaunchDarkly UI, the application ID and application version appear on the context details page in the \u0022From source\u0022 field. You can change the application ID as part of your SDK configuration. To learn more, read [Application metadata configuration](https://launchdarkly.com/docs/sdk/features/app-config).\n\n### Filtering contexts\n\nWhen you [search for contexts](https://launchdarkly.com/docs/api/contexts/search-contexts), you can filter the results using fields and operators with the \u0060filter\u0060 parameter. Specify \u0060filter\u0060 either as a query parameter or as a request body parameter.\n\nThe \u0060filter\u0060 parameter supports the following operators: \u0060after\u0060, \u0060anyOf\u0060, \u0060before\u0060, \u0060contains\u0060, \u0060equals\u0060, \u0060exists\u0060, \u0060notEquals\u0060, \u0060startsWith\u0060.\n\n\u003Cdetails\u003E\n\u003Csummary\u003EExpand for details on operators and syntax\u003C/summary\u003E\n\n#### after\n\nReturns contexts if the field\u0027s date value occurs after the specified time. Provide an RFC 3339 timestamp or Unix epoch milliseconds. For example:\n\n* \u0060myField after \u00222022-09-21T19:03:15\u002B00:00\u0022\u0060\n\n#### anyOf\n\nReturns contexts if the field value matches any of the provided values. The \u0060anyOf\u0060 operator is supported for the \u0060applicationId\u0060, \u0060key\u0060, \u0060kind\u0060, \u0060kindKey\u0060, \u0060kindKeys\u0060, and \u0060kinds\u0060 fields only. To match an attribute against multiple values, use \u0060equals\u0060 with an array value instead. For example:\n\n* \u0060kind anyOf [\u0022user\u0022,\u0022device\u0022]\u0060\n* \u0060key anyOf [\u0022user-key-123abc\u0022,\u0022user-key-456def\u0022]\u0060\n\n#### before\n\nReturns contexts if the field\u0027s date value occurs before the provided time. Provide an RFC 3339 timestamp or Unix epoch milliseconds. For example:\n\n* \u0060myField before \u00222022-09-21T19:03:15\u002B00:00\u0022\u0060\n\n#### contains\n\nReturns contexts whose kind or kind and key match the provided value. The \u0060contains\u0060 operator is supported for the \u0060kinds\u0060 and \u0060kindKeys\u0060 fields only, and accepts exactly one value. For example:\n\n* \u0060kinds contains [\u0022user\u0022]\u0060\n* \u0060kindKeys contains [\u0022user:user-key-123abc\u0022]\u0060\n\n#### equals\n\nReturns contexts only if the field value exactly matches the provided value. If you provide an array, the filter matches if the field value equals any element of the array. For example:\n\n* \u0060myField equals 44\u0060\n* \u0060myField equals \u0022device\u0022\u0060\n* \u0060myField equals true\u0060\n* \u0060myField equals [1,2,3,4]\u0060\n* \u0060myField equals [\u0022hello\u0022,\u0022goodbye\u0022]\u0060\n\n#### exists\n\nReturns contexts based on whether the specified field exists. The \u0060exists\u0060 operator is supported for the \u0060name\u0060 field and attribute fields only. For example:\n\n* \u0060myField exists true\u0060\n* \u0060myField exists false\u0060\n* \u0060*.name exists true\u0060\n\n#### notEquals\n\nReturns contexts if the field value does not exactly match the provided value. If you provide an array, the filter matches if the field value does not equal any element of the array. For example:\n\n* \u0060myField notEquals 44\u0060\n* \u0060myField notEquals \u0022device\u0022\u0060\n* \u0060myField notEquals true\u0060\n* \u0060myField notEquals [1,2,3,4]\u0060\n* \u0060myField notEquals [\u0022hello\u0022,\u0022goodbye\u0022]\u0060\n\n#### startsWith\n\nReturns contexts if a singular string field value begins with the provided substring. The substring can be at most 500 characters. Matching is case-sensitive. For example:\n\n* \u0060myField startsWith \u0022do\u0022\u0060\n\n\u003C/details\u003E\n\nYou can also combine filters in the following ways:\n\n* Use a comma (\u0060,\u0060) as an AND operator\n* Use a vertical bar (\u0060|\u0060) as an OR operator\n* Use parentheses \u0060()\u0060 to group filters\n\nFor example:\n\n* \u0060myField notEquals 0, myField notEquals 1\u0060 returns contexts where \u0060myField\u0060 is not 0 and is not 1\n* \u0060myFirstField equals \u0022device\u0022,(mySecondField equals \u0022iPhone\u0022|mySecondField equals \u0022iPad\u0022)\u0060 returns contexts where \u0060myFirstField\u0060 is equal to \u0022device\u0022 and \u0060mySecondField\u0060 is equal to either \u0022iPhone\u0022 or \u0022iPad\u0022\n\n#### Supported fields and operators\n\nYou can only filter some fields using certain operators.\n\nWhen you search for [contexts](https://launchdarkly.com/docs/api/contexts/search-contexts), the \u0060filter\u0060 parameter supports the following fields and operators:\n\n|\u003Cdiv style=\u0022width:120px\u0022\u003EField\u003C/div\u003E |Description |Supported operators |\n|---|---|---|\n|\u0060applicationId\u0060 |An identifier that represents the application where the LaunchDarkly SDK is running. |\u0060equals\u0060, \u0060notEquals\u0060, \u0060anyOf\u0060, \u0060startsWith\u0060 |\n|\u0060key\u0060 |The context key. |\u0060equals\u0060, \u0060notEquals\u0060, \u0060anyOf\u0060, \u0060startsWith\u0060 |\n|\u0060kind\u0060 |The context kind. |\u0060equals\u0060, \u0060notEquals\u0060, \u0060anyOf\u0060, \u0060startsWith\u0060 |\n|\u0060kinds\u0060 |The context\u0027s kind. Supply a list of strings to the operator. The filter matches contexts whose kind is any of the provided values. The \u0060contains\u0060 operator accepts exactly one value. |\u0060equals\u0060, \u0060anyOf\u0060, \u0060contains\u0060 |\n|\u0060kindKey\u0060 |The kind and key for the context, joined with a \u0060:\u0060. For example, \u0060user:user-key-abc123\u0060. |\u0060equals\u0060, \u0060notEquals\u0060, \u0060anyOf\u0060 |\n|\u0060kindKeys\u0060 |The kind and key for the context, joined with a \u0060:\u0060. For example, \u0060user:user-key-abc123\u0060. Supply a list of strings to the operator. The filter matches contexts whose kind and key match any of the provided values. The \u0060contains\u0060 operator accepts exactly one value. |\u0060equals\u0060, \u0060anyOf\u0060, \u0060contains\u0060 |\n|\u0060q\u0060 |A prefix search across the context key and the \u0060name\u0060, \u0060firstName\u0060, \u0060lastName\u0060, and \u0060email\u0060 attributes. Supply a single string to the operator. |\u0060equals\u0060 |\n|\u0060name\u0060 |The name for the context. |\u0060equals\u0060, \u0060notEquals\u0060, \u0060exists\u0060, \u0060startsWith\u0060 |\n|\u0060\u003Ca kind\u003E.\u003Can attribute name\u003E\u0060 |A kind and the name of any attribute that appears in a context of that kind, for example, \u0060user.email\u0060. To filter all kinds use \u0060*\u0060 in place of the kind. For example, \u0060*.email\u0060. Reference a nested attribute by joining path segments with periods. For example, \u0060user.address.city\u0060 filters on the \u0060city\u0060 field within the \u0060address\u0060 attribute of a user context. Each path segment may contain letters, numbers, underscores, and hyphens, and may not start with a number. JSON pointer escaping (\u0060~0\u0060, \u0060~1\u0060) is not supported. If the value includes whitespace, enclose it in double quotes. A filter may include at most 10 attribute clauses. |\u0060equals\u0060, \u0060notEquals\u0060, \u0060exists\u0060, \u0060startsWith\u0060, \u0060before\u0060, \u0060after\u0060.|\n"
+    },
+    {
+      "name": "Contexts (beta)",
+      "description": "\u003E ### This feature is in beta\n\u003E\n\u003E To use this feature, pass in a header including the \u0060LD-API-Version\u0060 key with value set to \u0060beta\u0060. Use this header with each call. To learn more, read [Beta resources](https://launchdarkly.com/docs/api#beta-resources).\n\u003E\n\u003E Resources that are in beta are still undergoing testing and development. They may change without notice, including becoming backwards incompatible.\n\nUse the contexts (beta) API to delete a context by kind and key. Deletion is asynchronous. A \u0060202\u0060 response means LaunchDarkly accepted the request, and the context is removed from the **Contexts** list shortly after. Deleting a context does not stop LaunchDarkly from recording it again if your SDKs keep evaluating flags for it. To learn more, read [Contexts](https://launchdarkly.com/docs/home/observability/contexts).\n"
     },
     {
       "name": "Custom roles",
