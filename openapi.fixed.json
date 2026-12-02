@@ -50806,6 +50806,10 @@
           "mfaGracePeriodExpiresAt": {
             "type": "integer",
             "format": "int64"
+          },
+          "mfaGracePeriodPending": {
+            "type": "boolean",
+            "description": "True when multi-factor authentication (MFA) is required for the member, the member has not enrolled, and their grace period has not started. Omitted otherwise, including when the member has no grace period."
           }
         }
       },

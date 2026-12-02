@@ -47,6 +47,8 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
             else if (parseNode.GetChildNode("mfaEnforced") is { } nullNodeMfaEnforced && nullNodeMfaEnforced.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MfaEnforced = null;
             if (parseNode.GetChildNode("mfaGracePeriodExpiresAt") is null) { _explicitNullValueMfaGracePeriodExpiresAt = default!; _explicitNullProperties?.Remove("mfaGracePeriodExpiresAt"); }
             else if (parseNode.GetChildNode("mfaGracePeriodExpiresAt") is { } nullNodeMfaGracePeriodExpiresAt && nullNodeMfaGracePeriodExpiresAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MfaGracePeriodExpiresAt = null;
+            if (parseNode.GetChildNode("mfaGracePeriodPending") is null) { _explicitNullValueMfaGracePeriodPending = default!; _explicitNullProperties?.Remove("mfaGracePeriodPending"); }
+            else if (parseNode.GetChildNode("mfaGracePeriodPending") is { } nullNodeMfaGracePeriodPending && nullNodeMfaGracePeriodPending.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MfaGracePeriodPending = null;
             if (parseNode.GetChildNode("oauthProviders") is null) { _explicitNullValueOauthProviders = default!; _explicitNullProperties?.Remove("oauthProviders"); }
             else if (parseNode.GetChildNode("oauthProviders") is { } nullNodeOauthProviders && nullNodeOauthProviders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OauthProviders = null;
             if (parseNode.GetChildNode("_pendingEmail") is null) { _explicitNullValuePendingEmail = default!; _explicitNullProperties?.Remove("_pendingEmail"); }
@@ -184,6 +186,9 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         /// <summary>The mfaGracePeriodExpiresAt property</summary>
         public long? MfaGracePeriodExpiresAt { get => _explicitNullValueMfaGracePeriodExpiresAt; set { _explicitNullValueMfaGracePeriodExpiresAt = value; AdditionalData?.Remove("mfaGracePeriodExpiresAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mfaGracePeriodExpiresAt"); else _explicitNullProperties?.Remove("mfaGracePeriodExpiresAt"); } }
         private long? _explicitNullValueMfaGracePeriodExpiresAt = default!;
+        /// <summary>True when multi-factor authentication (MFA) is required for the member, the member has not enrolled, and their grace period has not started. Omitted otherwise, including when the member has no grace period.</summary>
+        public bool? MfaGracePeriodPending { get => _explicitNullValueMfaGracePeriodPending; set { _explicitNullValueMfaGracePeriodPending = value; AdditionalData?.Remove("mfaGracePeriodPending"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mfaGracePeriodPending"); else _explicitNullProperties?.Remove("mfaGracePeriodPending"); } }
+        private bool? _explicitNullValueMfaGracePeriodPending = default!;
         /// <summary>A list of OAuth providers</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -276,7 +281,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(24)
+            return new Dictionary<string, Action<IParseNode>>(25)
             {
                 { "creationDate", n => { CreationDate = n.GetLongValue(); } },
                 { "customRoles", n => { CustomRoles = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -293,6 +298,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
                 { "mfa", n => { Mfa = n.GetStringValue(); } },
                 { "mfaEnforced", n => { MfaEnforced = n.GetBoolValue(); } },
                 { "mfaGracePeriodExpiresAt", n => { MfaGracePeriodExpiresAt = n.GetLongValue(); } },
+                { "mfaGracePeriodPending", n => { MfaGracePeriodPending = n.GetBoolValue(); } },
                 { "oauthProviders", n => { OauthProviders = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "_pendingEmail", n => { PendingEmail = n.GetStringValue(); } },
                 { "_pendingInvite", n => { PendingInvite = n.GetBoolValue(); } },
@@ -326,6 +332,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
             writer.WriteStringValue("mfa", Mfa);
             writer.WriteBoolValue("mfaEnforced", MfaEnforced);
             writer.WriteLongValue("mfaGracePeriodExpiresAt", MfaGracePeriodExpiresAt);
+            writer.WriteBoolValue("mfaGracePeriodPending", MfaGracePeriodPending);
             writer.WriteCollectionOfPrimitiveValues<string>("oauthProviders", OauthProviders);
             writer.WriteStringValue("_pendingEmail", PendingEmail);
             writer.WriteBoolValue("_pendingInvite", PendingInvite);
