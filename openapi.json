@@ -53674,7 +53674,12 @@
             "type": "boolean"
           },
           "mfaGracePeriodExpiresAt": {
+            "description": "When the member's grace period for enrolling in multi-factor authentication (MFA) ends. Only present for a member who has not enrolled, while their grace period is running: after it has started and before it has ended.",
             "$ref": "#/components/schemas/UnixMillis"
+          },
+          "mfaGracePeriodPending": {
+            "type": "boolean",
+            "description": "True when multi-factor authentication (MFA) is required for the member, the member has not enrolled, and their grace period has not started. Omitted otherwise, including when the member has no grace period."
           }
         }
       },
