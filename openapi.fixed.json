@@ -5236,7 +5236,7 @@
           "Feature flags"
         ],
         "summary": "List feature flags",
-        "description": "Get a list of all feature flags in the given project. You can include information specific to different environments by adding \u0060env\u0060 query parameter. For example, setting \u0060env=production\u0060 adds configuration details about your production environment to the response. You can also filter feature flags by tag with the \u0060tag\u0060 query parameter.\n\n\u003E #### Recommended use\n\u003E\n\u003E This endpoint can return a large amount of information. We recommend using some or all of these query parameters to decrease response time and overall payload size: \u0060limit\u0060, \u0060env\u0060, \u0060query\u0060, and \u0060filter=creationDate\u0060.\n\n### Filtering flags\n\nYou can filter on certain fields using the \u0060filter\u0060 query parameter. For example, setting \u0060filter=query:dark-mode,tags:beta\u002Btest\u0060 matches flags with the string \u0060dark-mode\u0060 in their key or name, ignoring case, which also have the tags \u0060beta\u0060 and \u0060test\u0060.\n\nThe \u0060filter\u0060 query parameter supports the following arguments:\n\n| Filter argument       | Description | Example              |\n|-----------------------|-------------|----------------------|\n| \u0060applicationEvaluated\u0060  | A string. It filters the list to flags that are evaluated in the application with the given key. | \u0060filter=applicationEvaluated:com.launchdarkly.cafe\u0060 |\n| \u0060archived\u0060              | (deprecated) A boolean value. It filters the list to archived flags. | Use \u0060filter=state:archived\u0060 instead |\n| \u0060contextKindsEvaluated\u0060 | A \u0060\u002B\u0060-separated list of context kind keys. It filters the list to flags which have been evaluated in the past 30 days for all of the context kinds in the list. | \u0060filter=contextKindsEvaluated:user\u002Bapplication\u0060 |\n| \u0060codeReferences.max\u0060    | An integer value. Use \u00600\u0060 to return flags that do not have code references. | \u0060filter=codeReferences.max:0\u0060 |\n| \u0060codeReferences.min\u0060    | An integer value. Use \u00601\u0060 to return flags that do have code references. | \u0060filter=codeReferences.min:1\u0060 |\n| \u0060creationDate\u0060          | An object with an optional \u0060before\u0060 field whose value is Unix time in milliseconds. It filters the list to flags created before the date. | \u0060filter=creationDate:{\u0022before\u0022:1690527600000}\u0060 |\n| \u0060evaluated\u0060             | An object that contains a key of \u0060after\u0060 and a value in Unix time in milliseconds. It filters the list to all flags that have been evaluated since the time you specify, in the environment provided. This filter requires the \u0060filterEnv\u0060 filter. | \u0060filter=evaluated:{\u0022after\u0022:1690527600000},filterEnv:production\u0060 |\n| \u0060filterEnv\u0060             | A valid environment key. You must use this field for filters that are environment-specific. If there are multiple environment-specific filters, you only need to include this field once. | \u0060filter=evaluated:{\u0022after\u0022: 1590768455282},filterEnv:production\u0060 |\n| \u0060guardedRollout\u0060 | A string, one of \u0060any\u0060, \u0060monitoring\u0060, \u0060regressed\u0060, \u0060rolledBack\u0060, \u0060completed\u0060, \u0060archived\u0060. It filters the list to flags that are part of guarded rollouts. | \u0060filter=guardedRollout:monitoring\u0060 |\n| \u0060hasExperiment\u0060         | A boolean value. It filters the list to flags that are used in an experiment. | \u0060filter=hasExperiment:true\u0060 |\n| \u0060maintainerId\u0060          | A valid member ID. It filters the list to flags that are maintained by this member. | \u0060filter=maintainerId:12ab3c45de678910abc12345\u0060 |\n| \u0060maintainerTeamKey\u0060     | A string. It filters the list to flags that are maintained by the team with this key. | \u0060filter=maintainerTeamKey:example-team-key\u0060 |\n| \u0060query\u0060                 | A string. It filters the list to flags that include the specified string in their key or name. It is not case sensitive. | \u0060filter=query:example\u0060 |\n| \u0060releasePipeline\u0060       | A release pipeline key. It filters the list to flags that are either currently active in the release pipeline or have completed the release pipeline. | \u0060filter=releasePipeline:default-release-pipeline\u0060 |\n| \u0060state\u0060                 | A string, either \u0060live\u0060, \u0060deprecated\u0060, or \u0060archived\u0060. It filters the list to flags in this state. | \u0060filter=state:archived\u0060 |\n| \u0060sdkAvailability\u0060       | A string, one of \u0060client\u0060, \u0060mobile\u0060, \u0060anyClient\u0060, \u0060server\u0060. Using \u0060client\u0060 filters the list to flags whose client-side SDK availability is set to use the client-side ID. Using \u0060mobile\u0060 filters to flags set to use the mobile key. Using \u0060anyClient\u0060 filters to flags set to use either the client-side ID or the mobile key. Using \u0060server\u0060 filters to flags set to use neither, that is, to flags only available in server-side SDKs.  | \u0060filter=sdkAvailability:client\u0060 |\n| \u0060tags\u0060                  | A \u0060\u002B\u0060-separated list of tags. It filters the list to flags that have all of the tags in the list. | \u0060filter=tags:beta\u002Btest\u0060 |\n| \u0060type\u0060                  | A string, either \u0060temporary\u0060 or \u0060permanent\u0060. It filters the list to flags with the specified type. | \u0060filter=type:permanent\u0060 |\n\nThe documented values for the \u0060filter\u0060 query are prior to URL encoding. For example, the \u0060\u002B\u0060 in \u0060filter=tags:beta\u002Btest\u0060 must be encoded to \u0060%2B\u0060.\n\nBy default, this endpoint returns all flags. You can page through the list with the \u0060limit\u0060 parameter and by following the \u0060first\u0060, \u0060prev\u0060, \u0060next\u0060, and \u0060last\u0060 links in the returned \u0060_links\u0060 field. These links will not be present if the pages they refer to don\u0027t exist. For example, the \u0060first\u0060 and \u0060prev\u0060 links will be missing from the response on the first page.\n\n### Sorting flags\n\nYou can sort flags based on the following fields:\n\n- \u0060creationDate\u0060 sorts by the creation date of the flag.\n- \u0060key\u0060 sorts by the key of the flag.\n- \u0060maintainerId\u0060 sorts by the flag maintainer.\n- \u0060name\u0060 sorts by flag name.\n- \u0060tags\u0060 sorts by tags.\n- \u0060targetingModifiedDate\u0060 sorts by the date that the flag\u0027s targeting rules were last modified in a given environment. It must be used with \u0060env\u0060 parameter and it can not be combined with any other sort. If multiple \u0060env\u0060 values are provided, it will perform sort using the first one. For example, \u0060sort=-targetingModifiedDate\u0026env=production\u0026env=staging\u0060 returns results sorted by \u0060targetingModifiedDate\u0060 for the \u0060production\u0060 environment.\n- \u0060type\u0060 sorts by flag type\n\nAll fields are sorted in ascending order by default. To sort in descending order, prefix the field with a dash ( - ). For example, \u0060sort=-name\u0060 sorts the response by flag name in descending order.\n\n### Expanding response\n\nLaunchDarkly supports the \u0060expand\u0060 query param to include additional fields in the response, with the following fields:\n\n- \u0060codeReferences\u0060 includes code references for the feature flag\n- \u0060evaluation\u0060 includes evaluation information within returned environments, including which context kinds the flag has been evaluated for in the past 30 days\n- \u0060migrationSettings\u0060 includes migration settings information within the flag and within returned environments. These settings are only included for migration flags, that is, where \u0060purpose\u0060 is \u0060migration\u0060.\n\nFor example, \u0060expand=evaluation\u0060 includes the \u0060evaluation\u0060 field in the response.\n\n### Migration flags\nFor migration flags, the cohort information is included in the \u0060rules\u0060 property of a flag\u0027s response, and default cohort information is included in the \u0060fallthrough\u0060 property of a flag\u0027s response.\nTo learn more, read [Migration Flags](https://launchdarkly.com/docs/home/flags/migration).\n",
+        "description": "Get a list of all feature flags in the given project. You can include information specific to different environments by adding \u0060env\u0060 query parameter. For example, setting \u0060env=production\u0060 adds configuration details about your production environment to the response. You can also filter feature flags by tag with the \u0060tag\u0060 query parameter.\n\n\u003E #### Recommended use\n\u003E\n\u003E This endpoint can return a large amount of information. We recommend using some or all of these query parameters to decrease response time and overall payload size: \u0060limit\u0060, \u0060env\u0060, \u0060query\u0060, and \u0060filter=creationDate\u0060.\n\n### Filtering flags\n\nYou can filter on certain fields using the \u0060filter\u0060 query parameter. For example, setting \u0060filter=query:dark-mode,tags:beta\u002Btest\u0060 matches flags with the string \u0060dark-mode\u0060 in their key or name, ignoring case, which also have the tags \u0060beta\u0060 and \u0060test\u0060.\n\nThe \u0060filter\u0060 query parameter supports the following arguments:\n\n| Filter argument       | Description | Example              |\n|-----------------------|-------------|----------------------|\n| \u0060applicationEvaluated\u0060  | A string. It filters the list to flags that are evaluated in the application with the given key. | \u0060filter=applicationEvaluated:com.launchdarkly.cafe\u0060 |\n| \u0060archived\u0060              | (deprecated) A boolean value. It filters the list to archived flags. | Use \u0060filter=state:archived\u0060 instead |\n| \u0060contextKindsEvaluated\u0060 | A \u0060\u002B\u0060-separated list of context kind keys. It filters the list to flags which have been evaluated in the past 30 days for all of the context kinds in the list. | \u0060filter=contextKindsEvaluated:user\u002Bapplication\u0060 |\n| \u0060codeReferences.max\u0060    | An integer value. Use \u00600\u0060 to return flags that do not have code references. | \u0060filter=codeReferences.max:0\u0060 |\n| \u0060codeReferences.min\u0060    | An integer value. Use \u00601\u0060 to return flags that do have code references. | \u0060filter=codeReferences.min:1\u0060 |\n| \u0060creationDate\u0060          | An object with optional \u0060before\u0060 and \u0060after\u0060 fields whose values are Unix time in milliseconds. \u0060before\u0060 filters the list to flags created on or before the date, and \u0060after\u0060 filters the list to flags created on or after the date. Pass one field per request. | \u0060filter=creationDate:{\u0022before\u0022:1690527600000}\u0060 or \u0060filter=creationDate:{\u0022after\u0022:1690527600000}\u0060 |\n| \u0060evaluated\u0060             | An object that contains a key of \u0060after\u0060 and a value in Unix time in milliseconds. It filters the list to all flags that have been evaluated since the time you specify, in the environment provided. This filter requires the \u0060filterEnv\u0060 filter. | \u0060filter=evaluated:{\u0022after\u0022:1690527600000},filterEnv:production\u0060 |\n| \u0060filterEnv\u0060             | A valid environment key. You must use this field for filters that are environment-specific. If there are multiple environment-specific filters, you only need to include this field once. | \u0060filter=evaluated:{\u0022after\u0022: 1590768455282},filterEnv:production\u0060 |\n| \u0060guardedRollout\u0060 | A string, one of \u0060any\u0060, \u0060monitoring\u0060, \u0060regressed\u0060, \u0060rolledBack\u0060, \u0060completed\u0060, \u0060archived\u0060. It filters the list to flags that are part of guarded rollouts. | \u0060filter=guardedRollout:monitoring\u0060 |\n| \u0060hasExperiment\u0060         | A boolean value. It filters the list to flags that are used in an experiment. | \u0060filter=hasExperiment:true\u0060 |\n| \u0060maintainerId\u0060          | A valid member ID. It filters the list to flags that are maintained by this member. | \u0060filter=maintainerId:12ab3c45de678910abc12345\u0060 |\n| \u0060maintainerTeamKey\u0060     | A string. It filters the list to flags that are maintained by the team with this key. | \u0060filter=maintainerTeamKey:example-team-key\u0060 |\n| \u0060query\u0060                 | A string. It filters the list to flags that include the specified string in their key or name. It is not case sensitive. | \u0060filter=query:example\u0060 |\n| \u0060releasePipeline\u0060       | A release pipeline key. It filters the list to flags that are either currently active in the release pipeline or have completed the release pipeline. | \u0060filter=releasePipeline:default-release-pipeline\u0060 |\n| \u0060state\u0060                 | A string, either \u0060live\u0060, \u0060deprecated\u0060, or \u0060archived\u0060. It filters the list to flags in this state. | \u0060filter=state:archived\u0060 |\n| \u0060sdkAvailability\u0060       | A string, one of \u0060client\u0060, \u0060mobile\u0060, \u0060anyClient\u0060, \u0060server\u0060. Using \u0060client\u0060 filters the list to flags whose client-side SDK availability is set to use the client-side ID. Using \u0060mobile\u0060 filters to flags set to use the mobile key. Using \u0060anyClient\u0060 filters to flags set to use either the client-side ID or the mobile key. Using \u0060server\u0060 filters to flags set to use neither, that is, to flags only available in server-side SDKs.  | \u0060filter=sdkAvailability:client\u0060 |\n| \u0060tags\u0060                  | A \u0060\u002B\u0060-separated list of tags. It filters the list to flags that have all of the tags in the list. | \u0060filter=tags:beta\u002Btest\u0060 |\n| \u0060type\u0060                  | A string, either \u0060temporary\u0060 or \u0060permanent\u0060. It filters the list to flags with the specified type. | \u0060filter=type:permanent\u0060 |\n\nThe documented values for the \u0060filter\u0060 query are prior to URL encoding. For example, the \u0060\u002B\u0060 in \u0060filter=tags:beta\u002Btest\u0060 must be encoded to \u0060%2B\u0060.\n\nBy default, this endpoint returns all flags. You can page through the list with the \u0060limit\u0060 parameter and by following the \u0060first\u0060, \u0060prev\u0060, \u0060next\u0060, and \u0060last\u0060 links in the returned \u0060_links\u0060 field. These links will not be present if the pages they refer to don\u0027t exist. For example, the \u0060first\u0060 and \u0060prev\u0060 links will be missing from the response on the first page.\n\n### Sorting flags\n\nYou can sort flags based on the following fields:\n\n- \u0060creationDate\u0060 sorts by the creation date of the flag.\n- \u0060key\u0060 sorts by the key of the flag.\n- \u0060maintainerId\u0060 sorts by the flag maintainer.\n- \u0060name\u0060 sorts by flag name.\n- \u0060tags\u0060 sorts by tags.\n- \u0060targetingModifiedDate\u0060 sorts by the date that the flag\u0027s targeting rules were last modified in a given environment. It must be used with \u0060env\u0060 parameter and it can not be combined with any other sort. If multiple \u0060env\u0060 values are provided, it will perform sort using the first one. For example, \u0060sort=-targetingModifiedDate\u0026env=production\u0026env=staging\u0060 returns results sorted by \u0060targetingModifiedDate\u0060 for the \u0060production\u0060 environment.\n- \u0060type\u0060 sorts by flag type\n\nAll fields are sorted in ascending order by default. To sort in descending order, prefix the field with a dash ( - ). For example, \u0060sort=-name\u0060 sorts the response by flag name in descending order.\n\n### Expanding response\n\nLaunchDarkly supports the \u0060expand\u0060 query param to include additional fields in the response, with the following fields:\n\n- \u0060codeReferences\u0060 includes code references for the feature flag\n- \u0060evaluation\u0060 includes evaluation information within returned environments, including which context kinds the flag has been evaluated for in the past 30 days\n- \u0060migrationSettings\u0060 includes migration settings information within the flag and within returned environments. These settings are only included for migration flags, that is, where \u0060purpose\u0060 is \u0060migration\u0060.\n\nFor example, \u0060expand=evaluation\u0060 includes the \u0060evaluation\u0060 field in the response.\n\n### Migration flags\nFor migration flags, the cohort information is included in the \u0060rules\u0060 property of a flag\u0027s response, and default cohort information is included in the \u0060fallthrough\u0060 property of a flag\u0027s response.\nTo learn more, read [Migration Flags](https://launchdarkly.com/docs/home/flags/migration).\n",
         "operationId": "GetFeatureFlags",
         "parameters": [
           {
@@ -36849,7 +36849,7 @@
           "Environment release plans (beta)"
         ],
         "summary": "Create a release plan",
-        "description": "Create a new release plan for the specified environment.",
+        "description": "Create a new release plan for the specified environment. Returns \u0060400\u0060 when the account is not entitled to the plan: the plan has more than one phase, and audience phases are not available for the account; the plan has more phases than the account\u0027s phase limit; or the plan has metrics or metric groups, and the account has reached its Release Guardian limit.",
         "operationId": "PostEnvironmentReleasePlan",
         "parameters": [
           {
@@ -37209,7 +37209,7 @@
           "Environment release plans (beta)"
         ],
         "summary": "Update a release plan",
-        "description": "Replace a release plan\u0027s configuration. This is a full replace, not a merge: the plan\u0027s phases, steps, clauses, and metrics become exactly what the request specifies, and anything omitted is removed. The plan\u0027s key and environment are immutable, and its version increments by 1 on every successful update. The request\u0027s version is an optional optimistic lock: when present it must match the plan\u0027s current version, and on mismatch the request is rejected with 409 and no changes are applied, meaning the plan was edited since it was read; get the plan again and retry with its current version. When omitted the update applies unconditionally to the plan currently holding the key. A release already started from the plan is not affected.",
+        "description": "Replace a release plan\u0027s configuration. This is a full replace, not a merge: the plan\u0027s phases, steps, clauses, and metrics become exactly what the request specifies, and anything omitted is removed. The plan\u0027s key and environment are immutable, and its version increments by 1 on every successful update. The request\u0027s version is an optional optimistic lock: when present it must match the plan\u0027s current version, and on mismatch the request is rejected with 409 and no changes are applied, meaning the plan was edited since it was read; get the plan again and retry with its current version. When omitted the update applies unconditionally to the plan currently holding the key. A release already started from the plan is not affected. Returns \u0060400\u0060 when the account is not entitled to the replacement configuration, with the same rules as creating a release plan.",
         "operationId": "PutEnvironmentReleasePlan",
         "parameters": [
           {
@@ -37541,7 +37541,7 @@
           "Environment release plans (beta)"
         ],
         "summary": "Set the default release plan",
-        "description": "Set the plan with the given key as the environment\u0027s default, atomically replacing whatever was default before. Each plan whose default flag changes has its version incremented by 1. Idempotent: setting the current default again changes nothing. Rejects a key that is not an active plan in the environment, or a plan that has no randomization unit.",
+        "description": "Set the plan with the given key as the environment\u0027s default, atomically replacing whatever was default before. Each plan whose default flag changes has its version incremented by 1. Idempotent: setting the current default again changes nothing. Rejects a key that is not an active plan in the environment, or a plan that has no randomization unit. Also returns \u0060400\u0060 when the account is not entitled to the plan, with the same rules as creating a release plan. Clearing the default always works.",
         "operationId": "PutDefaultEnvironmentReleasePlan",
         "parameters": [
           {
@@ -84333,30 +84333,57 @@
         }
       },
       "AdaptiveTriggerInstruction": {
-        "required": [
-          "kind",
-          "variationId"
-        ],
+        "x-client-original-discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "updateFallthroughVariationOrRollout": "#/components/schemas/VariationAdaptiveTriggerInstruction",
+            "updateRuleVariationOrRollout": "#/components/schemas/VariationAdaptiveTriggerInstruction",
+            "stopAutomatedRelease": "#/components/schemas/StopAutomatedReleaseAdaptiveTriggerInstruction"
+          }
+        },
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "updateFallthroughVariationOrRollout": "#/components/schemas/AdaptiveTriggerInstructionVariationAdaptiveTriggerInstruction",
+            "updateRuleVariationOrRollout": "#/components/schemas/AdaptiveTriggerInstructionVariationAdaptiveTriggerInstruction",
+            "stopAutomatedRelease": "#/components/schemas/AdaptiveTriggerInstructionStopAutomatedReleaseAdaptiveTriggerInstruction"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/VariationAdaptiveTriggerInstruction"
+            },
+            {
+              "$ref": "#/components/schemas/StopAutomatedReleaseAdaptiveTriggerInstruction"
+            }
+          ],
+          "x-client-original-discriminator": {
+            "propertyName": "kind",
+            "mapping": {
+              "updateFallthroughVariationOrRollout": "#/components/schemas/VariationAdaptiveTriggerInstruction",
+              "updateRuleVariationOrRollout": "#/components/schemas/VariationAdaptiveTriggerInstruction",
+              "stopAutomatedRelease": "#/components/schemas/StopAutomatedReleaseAdaptiveTriggerInstruction"
+            }
+          },
+          "discriminator": {
+            "propertyName": "kind",
+            "mapping": {
+              "updateFallthroughVariationOrRollout": "#/components/schemas/VariationAdaptiveTriggerInstruction",
+              "updateRuleVariationOrRollout": "#/components/schemas/VariationAdaptiveTriggerInstruction",
+              "stopAutomatedRelease": "#/components/schemas/StopAutomatedReleaseAdaptiveTriggerInstruction"
+            }
+          }
+        },
         "type": "object",
         "properties": {
           "kind": {
-            "$ref": "#/components/schemas/AdaptiveTriggerInstructionKind"
-          },
-          "variationId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "ruleId": {
-            "type": "string",
-            "description": "The targeting rule this adaptive trigger acts on. Required for updateRuleVariationOrRollout instructions.",
-            "format": "uuid"
+            "type": "string"
           }
         },
-        "example": {
-          "variationId": "046b6c7f-0b8a-43b9-b35d-6489e6daee91",
-          "kind": "updateFallthroughVariationOrRollout",
-          "ruleId": "046b6c7f-0b8a-43b9-b35d-6489e6daee91"
-        }
+        "required": [
+          "kind"
+        ]
       },
       "AdaptiveTriggerResourceKind": {
         "enum": [
@@ -92238,14 +92265,14 @@
           ]
         }
       },
-      "AdaptiveTriggerInstructionKind": {
+      "VariationAdaptiveTriggerInstructionKind": {
         "enum": [
           "updateFallthroughVariationOrRollout",
           "updateRuleVariationOrRollout"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "AdaptiveTriggerInstructionKind",
+          "name": "VariationAdaptiveTriggerInstructionKind",
           "modelAsString": false,
           "values": [
             {
@@ -92255,6 +92282,39 @@
             {
               "value": "updateRuleVariationOrRollout",
               "name": "UpdateRuleVariationOrRollout"
+            }
+          ]
+        }
+      },
+      "StopAutomatedReleaseKind": {
+        "enum": [
+          "stopAutomatedRelease"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "StopAutomatedReleaseKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "stopAutomatedRelease",
+              "name": "StopAutomatedRelease"
+            }
+          ]
+        }
+      },
+      "RollBackAllPhasesFinalizationBehavior": {
+        "enum": [
+          "rollBackAllPhases"
+        ],
+        "type": "string",
+        "description": "How stopAutomatedRelease finishes the release. The only accepted value is rollBackAllPhases.",
+        "x-ms-enum": {
+          "name": "RollBackAllPhasesFinalizationBehavior",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "rollBackAllPhases",
+              "name": "RollBackAllPhases"
             }
           ]
         }
@@ -92983,6 +93043,77 @@
             }
           }
         ]
+      },
+      "AdaptiveTriggerInstructionVariationAdaptiveTriggerInstruction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AdaptiveTriggerInstruction"
+          },
+          {
+            "required": [
+              "kind",
+              "variationId"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/VariationAdaptiveTriggerInstructionKind"
+              },
+              "variationId": {
+                "type": "string",
+                "description": "The variation to serve.",
+                "format": "uuid"
+              },
+              "ruleId": {
+                "type": "string",
+                "description": "The targeting rule this adaptive trigger acts on. Required for updateRuleVariationOrRollout instructions.",
+                "format": "uuid"
+              }
+            },
+            "example": {
+              "variationId": "046b6c7f-0b8a-43b9-b35d-6489e6daee91",
+              "kind": "updateFallthroughVariationOrRollout",
+              "ruleId": "046b6c7f-0b8a-43b9-b35d-6489e6daee91"
+            }
+          }
+        ]
+      },
+      "AdaptiveTriggerInstructionStopAutomatedReleaseAdaptiveTriggerInstruction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AdaptiveTriggerInstruction"
+          },
+          {
+            "required": [
+              "finalizationBehavior",
+              "kind",
+              "releaseId"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/StopAutomatedReleaseKind"
+              },
+              "releaseId": {
+                "type": "string",
+                "description": "The automated release the trigger stops when it fires. Choose a release that is running on the trigger\u0027s flag and environment.",
+                "format": "uuid"
+              },
+              "ruleId": {
+                "type": "string",
+                "description": "The targeting rule whose in-progress release is stopped. Set this when the target is a rule. Leave it out when fallthrough is true.",
+                "format": "uuid"
+              },
+              "fallthrough": {
+                "type": "boolean",
+                "description": "Whether stopAutomatedRelease targets the flag\u0027s default rule. Set this to true when the instruction does not include a ruleId."
+              },
+              "finalizationBehavior": {
+                "$ref": "#/components/schemas/RollBackAllPhasesFinalizationBehavior"
+              }
+            }
+          }
+        ]
       }
     },
     "requestBodies": {
@@ -93104,7 +93235,7 @@
     },
     {
       "name": "Experiments",
-      "description": "\u003E ### Available for subscription customers\n\u003E\n\u003E Experimentation is available to all customers on a Developer, Foundation, or Enterprise plan. If you\u0027re on an older Pro or Enterprise plan, Experimentation is available as an add-on. To learn more, [read about our pricing](https://launchdarkly.com/pricing/). To change your plan, [contact Sales](https://launchdarkly.com/contact-sales/).\n\nExperimentation lets you validate the impact of features you roll out to your app or infrastructure. You can measure things like page views, clicks, load time, infrastructure costs, and more. By connecting metrics you create to flags in your LaunchDarkly environment, you can measure the changes in your customers\u0027 behavior based on what flags they evaluate. You can run experiments with any type of flag, including boolean, string, number, and JSON flags. To learn more, read [Experimentation](https://launchdarkly.com/docs/home/experimentation).\n\nYou can manage experiments by using the dedicated experiment endpoints described below.\n\nSeveral of the endpoints require a treatment ID or a flag rule ID. Treatment IDs are returned as part of the expanded [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment#expanding-the-experiment-response) response. Winning treatment IDs are also returned as part of the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response. They are the \u0060winningTreatmentId\u0060 in the \u0060currentIteration\u0060, the \u0060winningTreatmentId\u0060 in the \u0060draftIteration\u0060, and the \u0060winningTreatmentId\u0060 in each element of the \u0060previousIterations\u0060 array. In the flags object, the rule ID is the ID of the variation or rollout of the flag. Each flag variation ID is returned as part of the [Get feature flag](https://launchdarkly.com/docs/api/feature-flags/get-feature-flag) response. It is the \u0060_id\u0060 field in each element of the \u0060variations\u0060 array.\n"
+      "description": "\u003E ### Available for subscription customers\n\u003E\n\u003E Experimentation is available to all customers on a Developer, Foundation, or Enterprise plan. If you\u0027re on an older Pro or Enterprise plan, contact us for help moving to a new Foundation or Enterprise plan. To learn more, [read about our pricing](https://launchdarkly.com/pricing/). To change your plan, [contact Sales](https://launchdarkly.com/contact-sales/).\n\nExperimentation lets you validate the impact of features you roll out to your app or infrastructure. You can measure things like page views, clicks, load time, infrastructure costs, and more. By connecting metrics you create to flags in your LaunchDarkly environment, you can measure the changes in your customers\u0027 behavior based on what flags they evaluate. You can run experiments with any type of flag, including boolean, string, number, and JSON flags. To learn more, read [Experimentation](https://launchdarkly.com/docs/home/experimentation).\n\nYou can manage experiments by using the dedicated experiment endpoints described below.\n\nSeveral of the endpoints require a treatment ID or a flag rule ID. Treatment IDs are returned as part of the expanded [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment#expanding-the-experiment-response) response. Winning treatment IDs are also returned as part of the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response. They are the \u0060winningTreatmentId\u0060 in the \u0060currentIteration\u0060, the \u0060winningTreatmentId\u0060 in the \u0060draftIteration\u0060, and the \u0060winningTreatmentId\u0060 in each element of the \u0060previousIterations\u0060 array. In the flags object, the rule ID is the ID of the variation or rollout of the flag. Each flag variation ID is returned as part of the [Get feature flag](https://launchdarkly.com/docs/api/feature-flags/get-feature-flag) response. It is the \u0060_id\u0060 field in each element of the \u0060variations\u0060 array.\n"
     },
     {
       "name": "Feature flags",
@@ -93967,6 +94098,63 @@
     },
     "AdaptiveTriggerSource": {
       "$ref": "#/components/schemas/ObservabilityAlertSource"
+    },
+    "VariationAdaptiveTriggerInstruction": {
+      "required": [
+        "kind",
+        "variationId"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/VariationAdaptiveTriggerInstructionKind"
+        },
+        "variationId": {
+          "type": "string",
+          "description": "The variation to serve.",
+          "format": "uuid"
+        },
+        "ruleId": {
+          "type": "string",
+          "description": "The targeting rule this adaptive trigger acts on. Required for updateRuleVariationOrRollout instructions.",
+          "format": "uuid"
+        }
+      },
+      "example": {
+        "variationId": "046b6c7f-0b8a-43b9-b35d-6489e6daee91",
+        "kind": "updateFallthroughVariationOrRollout",
+        "ruleId": "046b6c7f-0b8a-43b9-b35d-6489e6daee91"
+      }
+    },
+    "StopAutomatedReleaseAdaptiveTriggerInstruction": {
+      "required": [
+        "finalizationBehavior",
+        "kind",
+        "releaseId"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/StopAutomatedReleaseKind"
+        },
+        "releaseId": {
+          "type": "string",
+          "description": "The automated release the trigger stops when it fires. Choose a release that is running on the trigger\u0027s flag and environment.",
+          "format": "uuid"
+        },
+        "ruleId": {
+          "type": "string",
+          "description": "The targeting rule whose in-progress release is stopped. Set this when the target is a rule. Leave it out when fallthrough is true.",
+          "format": "uuid"
+        },
+        "fallthrough": {
+          "type": "boolean",
+          "description": "Whether stopAutomatedRelease targets the flag\u0027s default rule. Set this to true when the instruction does not include a ruleId."
+        },
+        "finalizationBehavior": {
+          "$ref": "#/components/schemas/RollBackAllPhasesFinalizationBehavior"
+        }
+      }
     },
     "DeploymentKind": {
       "type": "string"

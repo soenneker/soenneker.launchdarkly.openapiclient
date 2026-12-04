@@ -99,7 +99,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Projects.Item.Environments
             return await RequestAdapter.SendAsync<global::Soenneker.LaunchDarkly.OpenApiClient.Models.EnvironmentReleasePlan>(requestInfo, global::Soenneker.LaunchDarkly.OpenApiClient.Models.EnvironmentReleasePlan.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Set the plan with the given key as the environment&apos;s default, atomically replacing whatever was default before. Each plan whose default flag changes has its version incremented by 1. Idempotent: setting the current default again changes nothing. Rejects a key that is not an active plan in the environment, or a plan that has no randomization unit.
+        /// Set the plan with the given key as the environment&apos;s default, atomically replacing whatever was default before. Each plan whose default flag changes has its version incremented by 1. Idempotent: setting the current default again changes nothing. Rejects a key that is not an active plan in the environment, or a plan that has no randomization unit. Also returns `400` when the account is not entitled to the plan, with the same rules as creating a release plan. Clearing the default always works.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.LaunchDarkly.OpenApiClient.Models.EnvironmentReleasePlan"/></returns>
         /// <param name="body">The request body</param>
@@ -172,7 +172,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Projects.Item.Environments
             return requestInfo;
         }
         /// <summary>
-        /// Set the plan with the given key as the environment&apos;s default, atomically replacing whatever was default before. Each plan whose default flag changes has its version incremented by 1. Idempotent: setting the current default again changes nothing. Rejects a key that is not an active plan in the environment, or a plan that has no randomization unit.
+        /// Set the plan with the given key as the environment&apos;s default, atomically replacing whatever was default before. Each plan whose default flag changes has its version incremented by 1. Idempotent: setting the current default again changes nothing. Rejects a key that is not an active plan in the environment, or a plan that has no randomization unit. Also returns `400` when the account is not entitled to the plan, with the same rules as creating a release plan. Clearing the default always works.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

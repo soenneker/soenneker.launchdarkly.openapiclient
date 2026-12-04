@@ -80,7 +80,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Projects.Item.Environments
             return await RequestAdapter.SendAsync<global::Soenneker.LaunchDarkly.OpenApiClient.Models.EnvironmentReleasePlans>(requestInfo, global::Soenneker.LaunchDarkly.OpenApiClient.Models.EnvironmentReleasePlans.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new release plan for the specified environment.
+        /// Create a new release plan for the specified environment. Returns `400` when the account is not entitled to the plan: the plan has more than one phase, and audience phases are not available for the account; the plan has more phases than the account&apos;s phase limit; or the plan has metrics or metric groups, and the account has reached its Release Guardian limit.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.LaunchDarkly.OpenApiClient.Models.EnvironmentReleasePlan"/></returns>
         /// <param name="body">The request body</param>
@@ -136,7 +136,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Projects.Item.Environments
             return requestInfo;
         }
         /// <summary>
-        /// Create a new release plan for the specified environment.
+        /// Create a new release plan for the specified environment. Returns `400` when the account is not entitled to the plan: the plan has more than one phase, and audience phases are not available for the account; the plan has more phases than the account&apos;s phase limit; or the plan has metrics or metric groups, and the account has reached its Release Guardian limit.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
