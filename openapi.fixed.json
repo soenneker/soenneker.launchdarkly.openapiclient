@@ -4046,6 +4046,16 @@
           }
         },
         "responses": {
+          "200": {
+            "description": "Setup policies for the active S3 destination, generated again. Nothing is stored.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarehouseDestinationSetupScriptRep"
+                }
+              }
+            }
+          },
           "201": {
             "description": "Generate warehouse destination setup script response",
             "content": {
@@ -4095,17 +4105,6 @@
                 }
               }
             }
-          },
-          "200": {
-            "description": "Generate warehouse destination setup script response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/WarehouseDestinationSetupScriptRep"
-                }
-              }
-            },
-            "x-client-success-response-status": "201"
           }
         }
       }
@@ -54923,7 +54922,7 @@
           },
           "totalCount": {
             "type": "integer",
-            "description": "The number of access tokens returned"
+            "description": "The number of access tokens that match the request, before limit and offset are applied"
           }
         }
       },
