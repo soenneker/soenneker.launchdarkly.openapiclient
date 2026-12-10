@@ -18620,10 +18620,10 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "A comma-separated list of filters. This endpoint only accepts filtering by \u0060experimentKey\u0060. The filter returns layers which include that experiment for the selected environment(s). For example: \u0060filter=reservations.experimentKey contains expKey\u0060.",
+            "description": "A comma-separated list of filters. Supported fields: \u0060query\u0060 (case-insensitive match against layer name or key; for example \u0060filter=query equals \\",
             "schema": {
               "type": "string",
-              "description": "A comma-separated list of filters. This endpoint only accepts filtering by \u0060experimentKey\u0060. The filter returns layers which include that experiment for the selected environment(s). For example: \u0060filter=reservations.experimentKey contains expKey\u0060."
+              "description": "A comma-separated list of filters. Supported fields: \u0060query\u0060 (case-insensitive match against layer name or key; for example \u0060filter=query equals \\"
             }
           }
         ],
@@ -34983,7 +34983,7 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "A filter to apply to the list of views. Supports the following fields and operators: \u0060name\u0060 (equals, notEquals, startsWith, contains, anyOf), \u0060key\u0060 (equals, notEquals, startsWith, contains, anyOf), \u0060tag\u0060 (equals, anyOf), \u0060maintainerId\u0060 (equals, anyOf), \u0060isPayloadView\u0060 (equals).",
+            "description": "A filter to apply to the list of views. Supports the following fields and operators: \u0060name\u0060 (equals, notEquals, startsWith, contains, anyOf), \u0060key\u0060 (equals, notEquals, startsWith, contains, anyOf), \u0060tag\u0060 (equals, anyOf), \u0060maintainerId\u0060 (equals, anyOf), \u0060createdBy\u0060 (equals, anyOf), \u0060isPayloadView\u0060 (equals). \u0060createdBy\u0060 is a member ID, or \u0060me\u0060 for the authenticated member. Views created before this was recorded match their member maintainer.",
             "schema": {
               "type": "string"
             }
@@ -35254,7 +35254,7 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "A filter to apply to the list of views. Supports the following fields and operators: \u0060name\u0060 (equals, notEquals, startsWith, contains, anyOf), \u0060key\u0060 (equals, notEquals, startsWith, contains, anyOf), \u0060tag\u0060 (equals, anyOf), \u0060maintainerId\u0060 (equals, anyOf), \u0060isPayloadView\u0060 (equals).",
+            "description": "A filter to apply to the list of views. Supports the following fields and operators: \u0060name\u0060 (equals, notEquals, startsWith, contains, anyOf), \u0060key\u0060 (equals, notEquals, startsWith, contains, anyOf), \u0060tag\u0060 (equals, anyOf), \u0060maintainerId\u0060 (equals, anyOf), \u0060createdBy\u0060 (equals, anyOf), \u0060isPayloadView\u0060 (equals). \u0060createdBy\u0060 is a member ID, or \u0060me\u0060 for the authenticated member. Views created before this was recorded match their member maintainer.",
             "schema": {
               "type": "string"
             }

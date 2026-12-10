@@ -176,7 +176,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Projects.Item.Views
             [QueryParameter("expand")]
             public global::Soenneker.LaunchDarkly.OpenApiClient.Models.GetViewsExpandParameterItem[] Expand { get; set; }
 #endif
-            /// <summary>A filter to apply to the list of views. Supports the following fields and operators: `name` (equals, notEquals, startsWith, contains, anyOf), `key` (equals, notEquals, startsWith, contains, anyOf), `tag` (equals, anyOf), `maintainerId` (equals, anyOf), `isPayloadView` (equals).</summary>
+            /// <summary>A filter to apply to the list of views. Supports the following fields and operators: `name` (equals, notEquals, startsWith, contains, anyOf), `key` (equals, notEquals, startsWith, contains, anyOf), `tag` (equals, anyOf), `maintainerId` (equals, anyOf), `createdBy` (equals, anyOf), `isPayloadView` (equals). `createdBy` is a member ID, or `me` for the authenticated member. Views created before this was recorded match their member maintainer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("filter")]
