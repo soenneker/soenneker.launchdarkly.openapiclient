@@ -29,6 +29,8 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
             else if (parseNode.GetChildNode("inlineRole") is { } nullNodeInlineRole && nullNodeInlineRole.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InlineRole = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("neverExpires") is null) { _explicitNullValueNeverExpires = default!; _explicitNullProperties?.Remove("neverExpires"); }
+            else if (parseNode.GetChildNode("neverExpires") is { } nullNodeNeverExpires && nullNodeNeverExpires.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NeverExpires = null;
             if (parseNode.GetChildNode("role") is null) { _explicitNullValueRole = default!; _explicitNullProperties?.Remove("role"); }
             else if (parseNode.GetChildNode("role") is { } nullNodeRole && nullNodeRole.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Role = null;
             if (parseNode.GetChildNode("serviceToken") is null) { _explicitNullValueServiceToken = default!; _explicitNullProperties?.Remove("serviceToken"); }
@@ -83,6 +85,9 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
+        /// <summary>Set to true to create a token that does not expire, instead of one that gets the account&apos;s default expiry. Cannot be combined with expiry. Rejected when the account requires tokens of this type to expire.</summary>
+        public bool? NeverExpires { get => _explicitNullValueNeverExpires; set { _explicitNullValueNeverExpires = value; AdditionalData?.Remove("neverExpires"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("neverExpires"); else _explicitNullProperties?.Remove("neverExpires"); } }
+        private bool? _explicitNullValueNeverExpires = default!;
         /// <summary>Base role for the token</summary>
         public global::Soenneker.LaunchDarkly.OpenApiClient.Models.AccessTokenPostRole? Role { get => _explicitNullValueRole; set { _explicitNullValueRole = value; AdditionalData?.Remove("role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role"); else _explicitNullProperties?.Remove("role"); } }
         private global::Soenneker.LaunchDarkly.OpenApiClient.Models.AccessTokenPostRole? _explicitNullValueRole = default!;
@@ -112,7 +117,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "customRoleIds", n => { CustomRoleIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "defaultApiVersion", n => { DefaultApiVersion = n.GetIntValue(); } },
@@ -120,6 +125,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
                 { "expiry", n => { Expiry = n.GetLongValue(); } },
                 { "inlineRole", n => { InlineRole = n.GetCollectionOfObjectValues<global::Soenneker.LaunchDarkly.OpenApiClient.Models.StatementPost>(global::Soenneker.LaunchDarkly.OpenApiClient.Models.StatementPost.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "neverExpires", n => { NeverExpires = n.GetBoolValue(); } },
                 { "role", n => { var parsed = n.GetEnumValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AccessTokenPostRole>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRole = default; _explicitNullProperties?.Remove("role"); AdditionalData["role"] = unknown; } else { Role = parsed; AdditionalData.Remove("role"); } } },
                 { "serviceToken", n => { ServiceToken = n.GetBoolValue(); } },
             };
@@ -137,6 +143,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
             writer.WriteLongValue("expiry", Expiry);
             writer.WriteCollectionOfObjectValues<global::Soenneker.LaunchDarkly.OpenApiClient.Models.StatementPost>("inlineRole", InlineRole);
             writer.WriteStringValue("name", Name);
+            writer.WriteBoolValue("neverExpires", NeverExpires);
             writer.WriteEnumValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AccessTokenPostRole>("role", Role);
             writer.WriteBoolValue("serviceToken", ServiceToken);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

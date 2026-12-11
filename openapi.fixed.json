@@ -43357,6 +43357,10 @@
           "expiry": {
             "type": "integer",
             "format": "int64"
+          },
+          "neverExpires": {
+            "type": "boolean",
+            "description": "Set to true to create a token that does not expire, instead of one that gets the account\u0027s default expiry. Cannot be combined with expiry. Rejected when the account requires tokens of this type to expire."
           }
         }
       },
