@@ -39,6 +39,8 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("_version") is null) { _explicitNullValueVersion = default!; _explicitNullProperties?.Remove("_version"); }
             else if (parseNode.GetChildNode("_version") is { } nullNodeVersion && nullNodeVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Version = null;
+            if (parseNode.GetChildNode("views") is null) { _explicitNullValueViews = default!; _explicitNullProperties?.Remove("views"); }
+            else if (parseNode.GetChildNode("views") is { } nullNodeViews && nullNodeViews.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Views = null;
         }
 
         /// <summary>The access property</summary>
@@ -125,6 +127,16 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         /// <summary>Version of the application</summary>
         public int? Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("_version"); else _explicitNullProperties?.Remove("_version"); } }
         private int? _explicitNullValueVersion = default!;
+        /// <summary>The views property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationViewCollectionRep? Views { get => _explicitNullValueViews; set { _explicitNullValueViews = value; AdditionalData?.Remove("views"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("views"); else _explicitNullProperties?.Remove("views"); } }
+        private global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationViewCollectionRep? _explicitNullValueViews = default!;
+#nullable restore
+#else
+        public global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationViewCollectionRep Views { get => _explicitNullValueViews; set { _explicitNullValueViews = value; AdditionalData?.Remove("views"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("views"); else _explicitNullProperties?.Remove("views"); } }
+        private global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationViewCollectionRep _explicitNullValueViews = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationRep"/> and sets the default values.
         /// </summary>
@@ -148,7 +160,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "_access", n => { Access = n.GetObjectValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.Access>(global::Soenneker.LaunchDarkly.OpenApiClient.Models.Access.CreateFromDiscriminatorValue); } },
                 { "autoAdded", n => { AutoAdded = n.GetBoolValue(); } },
@@ -161,6 +173,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
                 { "_maintainer", n => { Maintainer = n.GetObjectValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationMaintainerRep>(global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationMaintainerRep.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "_version", n => { Version = n.GetIntValue(); } },
+                { "views", n => { Views = n.GetObjectValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationViewCollectionRep>(global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationViewCollectionRep.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -181,6 +194,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationMaintainerRep>("_maintainer", Maintainer);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("_version", Version);
+            writer.WriteObjectValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationViewCollectionRep>("views", Views);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

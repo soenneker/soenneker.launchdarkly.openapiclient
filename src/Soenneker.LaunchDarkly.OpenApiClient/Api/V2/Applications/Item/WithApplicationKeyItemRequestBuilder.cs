@@ -103,7 +103,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Applications.Item
             return await RequestAdapter.SendAsync<global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationRep>(requestInfo, global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationRep.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an application. You can update the `description` and `kind` fields. Requires a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes to the application. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates).
+        /// Update an application. You can update the `description`, `kind`, and `maintainer` fields. The `maintainer` is a member ID or team key. The `name` and `key` fields are immutable. Requires a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes to the application. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.LaunchDarkly.OpenApiClient.Models.ApplicationRep"/></returns>
         /// <param name="body">The request body</param>
@@ -176,7 +176,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Applications.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update an application. You can update the `description` and `kind` fields. Requires a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes to the application. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates).
+        /// Update an application. You can update the `description`, `kind`, and `maintainer` fields. The `maintainer` is a member ID or team key. The `name` and `key` fields are immutable. Requires a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes to the application. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -212,7 +212,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Applications.Item
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithApplicationKeyItemRequestBuilderGetQueryParameters 
         {
-            /// <summary>A comma-separated list of properties that can reveal additional information in the response. Options: `flags`.</summary>
+            /// <summary>A comma-separated list of properties that can reveal additional information in the response. Options: `flags`, `views`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("expand")]

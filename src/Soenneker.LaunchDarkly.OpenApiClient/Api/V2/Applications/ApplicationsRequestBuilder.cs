@@ -113,7 +113,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Applications
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ApplicationsRequestBuilderGetQueryParameters 
         {
-            /// <summary>A comma-separated list of properties that can reveal additional information in the response. Options: `flags`.</summary>
+            /// <summary>A comma-separated list of properties that can reveal additional information in the response. Options: `flags`, `views`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("expand")]
