@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.LaunchDarkly.OpenApiClient.Models
 {
-    /// <summary>The method by which multiple unit event values are aggregated</summary>
+    /// <summary>How events are aggregated per unit. Required for ratio metrics; defaults to average for simple metrics. For either ratio term, set unitAggregationType and isNumeric to Count (sum, false), Count distinct (count_distinct, false; also requires unitAggregationField), Sum (sum, true), or Average (average, true).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum MetricPostUnitAggregationType
     {

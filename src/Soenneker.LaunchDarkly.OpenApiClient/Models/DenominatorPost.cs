@@ -75,7 +75,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         public global::Soenneker.LaunchDarkly.OpenApiClient.Models.EventFilter Filters { get => _explicitNullValueFilters; set { _explicitNullValueFilters = value; AdditionalData?.Remove("filters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filters"); else _explicitNullProperties?.Remove("filters"); } }
         private global::Soenneker.LaunchDarkly.OpenApiClient.Models.EventFilter _explicitNullValueFilters = default!;
 #endif
-        /// <summary>Whether the denominator aggregates a numeric value</summary>
+        /// <summary>Whether the denominator aggregates a numeric value. Required.</summary>
         public bool? IsNumeric { get => _explicitNullValueIsNumeric; set { _explicitNullValueIsNumeric = value; AdditionalData?.Remove("isNumeric"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isNumeric"); else _explicitNullProperties?.Remove("isNumeric"); } }
         private bool? _explicitNullValueIsNumeric = default!;
         /// <summary>The warehouse column to use for counting distinct values. Required when the unitAggregationType is count_distinct.</summary>
@@ -88,7 +88,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         public string UnitAggregationField { get => _explicitNullValueUnitAggregationField; set { _explicitNullValueUnitAggregationField = value; AdditionalData?.Remove("unitAggregationField"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unitAggregationField"); else _explicitNullProperties?.Remove("unitAggregationField"); } }
         private string _explicitNullValueUnitAggregationField = default!;
 #endif
-        /// <summary>How individual unit values are aggregated. One of: average, sum, count_distinct</summary>
+        /// <summary>How the denominator&apos;s events are aggregated per unit. One of: average, sum, count_distinct. Required.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? UnitAggregationType { get => _explicitNullValueUnitAggregationType; set { _explicitNullValueUnitAggregationType = value; AdditionalData?.Remove("unitAggregationType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unitAggregationType"); else _explicitNullProperties?.Remove("unitAggregationType"); } }

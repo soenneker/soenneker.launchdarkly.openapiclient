@@ -95,7 +95,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Metrics.Item.Item
             return await RequestAdapter.SendAsync<global::Soenneker.LaunchDarkly.OpenApiClient.Models.MetricRep>(requestInfo, global::Soenneker.LaunchDarkly.OpenApiClient.Models.MetricRep.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Patch a metric by key. Updating a metric uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates).
+        /// Patch a metric by key. Updating a metric uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). A ratio patch returns 400 if it leaves required aggregation settings missing, sets the numerator to numeric Count distinct, or configures `average` with `isNumeric: false` on a ratio term.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.LaunchDarkly.OpenApiClient.Models.MetricRep"/></returns>
         /// <param name="body">The request body</param>
@@ -168,7 +168,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Metrics.Item.Item
             return requestInfo;
         }
         /// <summary>
-        /// Patch a metric by key. Updating a metric uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates).
+        /// Patch a metric by key. Updating a metric uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). A ratio patch returns 400 if it leaves required aggregation settings missing, sets the numerator to numeric Count distinct, or configures `average` with `isNumeric: false` on a ratio term.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

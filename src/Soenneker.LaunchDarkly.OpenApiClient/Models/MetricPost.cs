@@ -274,7 +274,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         public string UnitAggregationField { get => _explicitNullValueUnitAggregationField; set { _explicitNullValueUnitAggregationField = value; AdditionalData?.Remove("unitAggregationField"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unitAggregationField"); else _explicitNullProperties?.Remove("unitAggregationField"); } }
         private string _explicitNullValueUnitAggregationField = default!;
 #endif
-        /// <summary>The method by which multiple unit event values are aggregated</summary>
+        /// <summary>How events are aggregated per unit. Required for ratio metrics; defaults to average for simple metrics. For either ratio term, set unitAggregationType and isNumeric to Count (sum, false), Count distinct (count_distinct, false; also requires unitAggregationField), Sum (sum, true), or Average (average, true).</summary>
         public global::Soenneker.LaunchDarkly.OpenApiClient.Models.MetricPostUnitAggregationType? UnitAggregationType { get => _explicitNullValueUnitAggregationType; set { _explicitNullValueUnitAggregationType = value; AdditionalData?.Remove("unitAggregationType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unitAggregationType"); else _explicitNullProperties?.Remove("unitAggregationType"); } }
         private global::Soenneker.LaunchDarkly.OpenApiClient.Models.MetricPostUnitAggregationType? _explicitNullValueUnitAggregationType = default!;
         /// <summary>One or more target URLs. Required for click and pageview metrics only.</summary>

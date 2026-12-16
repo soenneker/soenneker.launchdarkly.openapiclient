@@ -19,6 +19,8 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("assignmentDataSource") is null) { _explicitNullValueAssignmentDataSource = default!; _explicitNullProperties?.Remove("assignmentDataSource"); }
             else if (parseNode.GetChildNode("assignmentDataSource") is { } nullNodeAssignmentDataSource && nullNodeAssignmentDataSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AssignmentDataSource = null;
+            if (parseNode.GetChildNode("attributeFilters") is null) { _explicitNullValueAttributeFilters = default!; _explicitNullProperties?.Remove("attributeFilters"); }
+            else if (parseNode.GetChildNode("attributeFilters") is { } nullNodeAttributeFilters && nullNodeAttributeFilters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AttributeFilters = null;
             if (parseNode.GetChildNode("attributes") is null) { _explicitNullValueAttributes = default!; _explicitNullProperties?.Remove("attributes"); }
             else if (parseNode.GetChildNode("attributes") is { } nullNodeAttributes && nullNodeAttributes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Attributes = null;
             if (parseNode.GetChildNode("canReshuffleTraffic") is null) { _explicitNullValueCanReshuffleTraffic = default!; _explicitNullProperties?.Remove("canReshuffleTraffic"); }
@@ -55,7 +57,18 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         public global::Soenneker.LaunchDarkly.OpenApiClient.Models.AssignmentDataSourceInput AssignmentDataSource { get => _explicitNullValueAssignmentDataSource; set { _explicitNullValueAssignmentDataSource = value; AdditionalData?.Remove("assignmentDataSource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignmentDataSource"); else _explicitNullProperties?.Remove("assignmentDataSource"); } }
         private global::Soenneker.LaunchDarkly.OpenApiClient.Models.AssignmentDataSourceInput _explicitNullValueAssignmentDataSource = default!;
 #endif
-        /// <summary>The attributes that this iteration&apos;s results can be sliced by, whose values come from flag evaluation events</summary>
+        /// <summary>The attributeFilters property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AttributeFilterInput>? AttributeFilters { get => _explicitNullValueAttributeFilters; set { _explicitNullValueAttributeFilters = value; AdditionalData?.Remove("attributeFilters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attributeFilters"); else _explicitNullProperties?.Remove("attributeFilters"); } }
+        private List<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AttributeFilterInput>? _explicitNullValueAttributeFilters = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AttributeFilterInput> AttributeFilters { get => _explicitNullValueAttributeFilters; set { _explicitNullValueAttributeFilters = value; AdditionalData?.Remove("attributeFilters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attributeFilters"); else _explicitNullProperties?.Remove("attributeFilters"); } }
+        private List<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AttributeFilterInput> _explicitNullValueAttributeFilters = default!;
+#endif
+        /// <summary>Deprecated, use &lt;code&gt;attributeFilters&lt;/code&gt; instead. The attributes that this iteration&apos;s results can be sliced by, whose values come from flag evaluation events</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Attributes { get => _explicitNullValueAttributes; set { _explicitNullValueAttributes = value; AdditionalData?.Remove("attributes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attributes"); else _explicitNullProperties?.Remove("attributes"); } }
@@ -174,9 +187,10 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "assignmentDataSource", n => { AssignmentDataSource = n.GetObjectValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AssignmentDataSourceInput>(global::Soenneker.LaunchDarkly.OpenApiClient.Models.AssignmentDataSourceInput.CreateFromDiscriminatorValue); } },
+                { "attributeFilters", n => { AttributeFilters = n.GetCollectionOfObjectValues<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AttributeFilterInput>(global::Soenneker.LaunchDarkly.OpenApiClient.Models.AttributeFilterInput.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "attributes", n => { Attributes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "canReshuffleTraffic", n => { CanReshuffleTraffic = n.GetBoolValue(); } },
                 { "covariateId", n => { CovariateId = n.GetStringValue(); } },
@@ -198,6 +212,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AssignmentDataSourceInput>("assignmentDataSource", AssignmentDataSource);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AttributeFilterInput>("attributeFilters", AttributeFilters);
             writer.WriteCollectionOfPrimitiveValues<string>("attributes", Attributes);
             writer.WriteBoolValue("canReshuffleTraffic", CanReshuffleTraffic);
             writer.WriteStringValue("covariateId", CovariateId);

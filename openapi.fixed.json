@@ -11200,7 +11200,7 @@
           "Metrics"
         ],
         "summary": "Update metric",
-        "description": "Patch a metric by key. Updating a metric uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates).",
+        "description": "Patch a metric by key. Updating a metric uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). A ratio patch returns 400 if it leaves required aggregation settings missing, sets the numerator to numeric Count distinct, or configures \u0060average\u0060 with \u0060isNumeric: false\u0060 on a ratio term.",
         "operationId": "PatchMetric",
         "parameters": [
           {
@@ -14169,7 +14169,7 @@
           "Experiments"
         ],
         "summary": "Patch experiment",
-        "description": "Update an experiment. Updating an experiment uses the semantic patch format.\n\nTo make a semantic patch request, you must append \u0060domain-model=launchdarkly.semanticpatch\u0060 to your \u0060Content-Type\u0060 header. To learn more, read [Updates using semantic patch](https://launchdarkly.com/docs/api#updates-using-semantic-patch).\n\n### Instructions\n\nSemantic patch requests support the following \u0060kind\u0060 instructions for updating experiments.\n\n#### updateName\n\n\u003E **Deprecated**: \u0060updateName\u0060 will be removed in a future version. Use \u0060updateExperimentFields\u0060 instead.\n\nUpdates the experiment name.\n\n##### Parameters\n\n- \u0060value\u0060: The new name.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022updateName\u0022,\n    \u0022value\u0022: \u0022Example updated experiment name\u0022\n  }]\n}\n\u0060\u0060\u0060\n\n#### updateDescription\n\n\u003E **Deprecated**: \u0060updateDescription\u0060 will be removed in a future version. Use \u0060updateExperimentFields\u0060 instead.\n\nUpdates the experiment description.\n\n##### Parameters\n\n- \u0060value\u0060: The new description.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022updateDescription\u0022,\n    \u0022value\u0022: \u0022Example updated description\u0022\n  }]\n}\n\u0060\u0060\u0060\n\n#### updateExperimentFields\n\nUpdates one or more fields on an experiment or its current iteration. Each field update specifies an operation (\u0060add\u0060, \u0060update\u0060, or \u0060remove\u0060) and an optional value.\n\nWhich fields are mutable depends on the current iteration status. To discover which fields and operations are allowed, expand \u0060mutableFieldsByStatus\u0060 on the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response.\n\n##### Parameters\n\n- \u0060value\u0060: An object mapping field names to field updates. Each field update has the following properties:\n  - \u0060operation\u0060: The operation to perform. One of \u0060add\u0060, \u0060update\u0060, or \u0060remove\u0060.\n  - \u0060value\u0060: The new value for the field. Required for \u0060add\u0060 and \u0060update\u0060 operations.\n\nTo find which fields are supported and which operations are allowed for each iteration status, expand \u0060mutableFieldsByStatus\u0060 on the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022updateExperimentFields\u0022,\n    \u0022value\u0022: {\n      \u0022name\u0022: {\n        \u0022operation\u0022: \u0022update\u0022,\n        \u0022value\u0022: \u0022Updated experiment name\u0022\n      },\n      \u0022tags\u0022: {\n        \u0022operation\u0022: \u0022add\u0022,\n        \u0022value\u0022: [\u0022tag1\u0022, \u0022tag2\u0022]\n      }\n    }\n  }]\n}\n\u0060\u0060\u0060\n\n##### Custom assignment source fields\n\nIf your experiment reads its assignment data from your data warehouse, two additional fields control the assignment source it uses.\n\nUse \u0060assignmentDataSource\u0060 to attach an assignment source to an iteration, change which source it points at, or detach it. Its value is an object with the following properties:\n\n- \u0060key\u0060: (Required) The key of the assignment data source.\n- \u0060experimentId\u0060: The experiment identifier in the assignment data source. You can omit this while the experiment is a draft, but you must set it before you start the experiment.\n- \u0060startTime\u0060: (Optional) The start of the assignment data window, in Unix milliseconds.\n- \u0060endTime\u0060: (Optional) The end of the assignment data window, in Unix milliseconds. This must be later than \u0060startTime\u0060.\n\nTo detach the assignment source, send \u0060null\u0060 as the value. You can only change this field while the iteration is still a draft.\n\nUse \u0060assignmentDataSourceWindow\u0060 to change only the dates on an assignment source that is already attached. Its value is an object with the same \u0060startTime\u0060 and \u0060endTime\u0060 properties. The iteration must already have an assignment source. This is how you adjust the dates after an iteration has run, because the source itself is fixed at that point.\n\nMulti-armed bandits use flags for assignment, so they support neither field.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022updateExperimentFields\u0022,\n    \u0022value\u0022: {\n      \u0022assignmentDataSource\u0022: {\n        \u0022operation\u0022: \u0022update\u0022,\n        \u0022value\u0022: {\n          \u0022key\u0022: \u0022my-assignment-data-source\u0022,\n          \u0022experimentId\u0022: \u0022experiment-123\u0022,\n          \u0022startTime\u0022: 1690000000000,\n          \u0022endTime\u0022: 1690600000000\n        }\n      }\n    }\n  }]\n}\n\u0060\u0060\u0060\n\n#### saveAndStartNewIteration\n\nStops the current running iteration, creates a new iteration from it, optionally applies field updates, and starts the new iteration. This is a convenience instruction that combines stopping, updating, and starting in a single operation.\n\n##### Parameters\n\n- \u0060changeJustification\u0060: (Optional) The reason for stopping and starting a new iteration.\n- \u0060value\u0060: (Optional) An object mapping field names to field updates, using the same format as \u0060updateExperimentFields\u0060. These updates are applied to the new iteration before it is started.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022saveAndStartNewIteration\u0022,\n    \u0022changeJustification\u0022: \u0022Adjusting hypothesis based on early results\u0022,\n    \u0022value\u0022: {\n      \u0022hypothesis\u0022: {\n        \u0022operation\u0022: \u0022update\u0022,\n        \u0022value\u0022: \u0022Updated hypothesis text\u0022\n      }\n    }\n  }]\n}\n\u0060\u0060\u0060\n\n#### startIteration\n\nStarts a new iteration for this experiment. You must [create a new iteration](https://launchdarkly.com/docs/api/experiments/create-iteration) before calling this instruction.\n\nAn iteration may not be started until it meets the following criteria:\n\n* Its associated flag is toggled on and is not archived\n* Its \u0060randomizationUnit\u0060 is set\n* At least one of its \u0060treatments\u0060 has a non-zero \u0060allocationPercent\u0060\n\n##### Parameters\n\n- \u0060changeJustification\u0060: The reason for starting a new iteration. Required when you call \u0060startIteration\u0060 on an already running experiment, otherwise optional.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022startIteration\u0022,\n    \u0022changeJustification\u0022: \u0022It\u0027s time to start a new iteration\u0022\n  }]\n}\n\u0060\u0060\u0060\n\n#### stopIteration\n\nStops the current iteration for this experiment.\n\n##### Parameters\n\n- \u0060winningTreatmentId\u0060: The ID of the winning treatment. Treatment IDs are returned as part of the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response. They are the \u0060_id\u0060 of each element in the \u0060treatments\u0060 array.\n- \u0060winningReason\u0060: The reason for the winner\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022stopIteration\u0022,\n    \u0022winningTreatmentId\u0022: \u00223a548ec2-72ac-4e59-8518-5c24f5609ccf\u0022,\n    \u0022winningReason\u0022: \u0022Example reason to stop the iteration\u0022\n  }]\n}\n\u0060\u0060\u0060\n\n#### archiveExperiment\n\nArchives this experiment. Archived experiments are hidden by default in the LaunchDarkly user interface. You cannot start new iterations for archived experiments.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{ \u0022kind\u0022: \u0022archiveExperiment\u0022 }]\n}\n\u0060\u0060\u0060\n\n#### restoreExperiment\n\nRestores an archived experiment. After restoring an experiment, you can start new iterations for it again.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{ \u0022kind\u0022: \u0022restoreExperiment\u0022 }]\n}\n\u0060\u0060\u0060\n",
+        "description": "Update an experiment. Updating an experiment uses the semantic patch format.\n\nTo make a semantic patch request, you must append \u0060domain-model=launchdarkly.semanticpatch\u0060 to your \u0060Content-Type\u0060 header. To learn more, read [Updates using semantic patch](https://launchdarkly.com/docs/api#updates-using-semantic-patch).\n\n### Instructions\n\nSemantic patch requests support the following \u0060kind\u0060 instructions for updating experiments.\n\n#### updateName\n\n\u003E **Deprecated**: \u0060updateName\u0060 will be removed in a future version. Use \u0060updateExperimentFields\u0060 instead.\n\nUpdates the experiment name.\n\n##### Parameters\n\n- \u0060value\u0060: The new name.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022updateName\u0022,\n    \u0022value\u0022: \u0022Example updated experiment name\u0022\n  }]\n}\n\u0060\u0060\u0060\n\n#### updateDescription\n\n\u003E **Deprecated**: \u0060updateDescription\u0060 will be removed in a future version. Use \u0060updateExperimentFields\u0060 instead.\n\nUpdates the experiment description.\n\n##### Parameters\n\n- \u0060value\u0060: The new description.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022updateDescription\u0022,\n    \u0022value\u0022: \u0022Example updated description\u0022\n  }]\n}\n\u0060\u0060\u0060\n\n#### updateExperimentFields\n\nUpdates one or more fields on an experiment or its current iteration. Each field update specifies an operation (\u0060add\u0060, \u0060update\u0060, or \u0060remove\u0060) and an optional value.\n\nWhich fields are mutable depends on the current iteration status. To discover which fields and operations are allowed, expand \u0060mutableFieldsByStatus\u0060 on the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response.\n\n##### Parameters\n\n- \u0060value\u0060: An object mapping field names to field updates. Each field update has the following properties:\n  - \u0060operation\u0060: The operation to perform. One of \u0060add\u0060, \u0060update\u0060, or \u0060remove\u0060.\n  - \u0060value\u0060: The new value for the field. Required for \u0060add\u0060 and \u0060update\u0060 operations.\n\nTo find which fields are supported and which operations are allowed for each iteration status, expand \u0060mutableFieldsByStatus\u0060 on the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022updateExperimentFields\u0022,\n    \u0022value\u0022: {\n      \u0022name\u0022: {\n        \u0022operation\u0022: \u0022update\u0022,\n        \u0022value\u0022: \u0022Updated experiment name\u0022\n      },\n      \u0022tags\u0022: {\n        \u0022operation\u0022: \u0022add\u0022,\n        \u0022value\u0022: [\u0022tag1\u0022, \u0022tag2\u0022]\n      }\n    }\n  }]\n}\n\u0060\u0060\u0060\n\n##### Custom assignment source fields\n\nIf your experiment reads its assignment data from your data warehouse, two additional fields control the assignment source it uses.\n\nUse \u0060assignmentDataSource\u0060 to attach an assignment source to an iteration, change which source it points at, or detach it. Its value is an object with the following properties:\n\n- \u0060key\u0060: (Required) The key of the assignment data source.\n- \u0060experimentId\u0060: The experiment identifier in the assignment data source. You can omit this while the experiment is a draft, but you must set it before you start the experiment.\n- \u0060startTime\u0060: (Optional) The start of the assignment data window, in Unix milliseconds.\n- \u0060endTime\u0060: (Optional) The end of the assignment data window, in Unix milliseconds. This must be later than \u0060startTime\u0060.\n\nTo detach the assignment source, send \u0060null\u0060 as the value. You can only change this field while the iteration is still a draft.\n\nUse \u0060assignmentDataSourceWindow\u0060 to change only the dates on an assignment source that is already attached. Its value is an object with the same \u0060startTime\u0060 and \u0060endTime\u0060 properties. The iteration must already have an assignment source. This is how you adjust the dates after an iteration has run, because the source itself is fixed at that point.\n\nMulti-armed bandits use flags for assignment, so they support neither field.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022updateExperimentFields\u0022,\n    \u0022value\u0022: {\n      \u0022assignmentDataSource\u0022: {\n        \u0022operation\u0022: \u0022update\u0022,\n        \u0022value\u0022: {\n          \u0022key\u0022: \u0022my-assignment-data-source\u0022,\n          \u0022experimentId\u0022: \u0022experiment-123\u0022,\n          \u0022startTime\u0022: 1690000000000,\n          \u0022endTime\u0022: 1690600000000\n        }\n      }\n    }\n  }]\n}\n\u0060\u0060\u0060\n\n##### Attribute filter fields\n\nUse \u0060attributeFilters\u0060 to set or add attributes to slice iteration results by. This field supersedes \u0060attributes\u0060, which is deprecated. Send \u0060attributeFilters\u0060 or \u0060attributes\u0060, not both.\n\nIts value is an array of objects, each with the following properties:\n\n- \u0060key\u0060: (Required) The attribute key.\n- \u0060sourceKey\u0060: (Optional) The key of the attribute data source this attribute\u0027s values come from. Omit it for an attribute collected from flag evaluation events.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022updateExperimentFields\u0022,\n    \u0022value\u0022: {\n      \u0022attributeFilters\u0022: {\n        \u0022operation\u0022: \u0022update\u0022,\n        \u0022value\u0022: [\n          { \u0022key\u0022: \u0022country\u0022 },\n          { \u0022key\u0022: \u0022plan_tier\u0022, \u0022sourceKey\u0022: \u0022my-attribute-data-source\u0022 }\n        ]\n      }\n    }\n  }]\n}\n\u0060\u0060\u0060\n\n#### saveAndStartNewIteration\n\nStops the current running iteration, creates a new iteration from it, optionally applies field updates, and starts the new iteration. This is a convenience instruction that combines stopping, updating, and starting in a single operation.\n\n##### Parameters\n\n- \u0060changeJustification\u0060: (Optional) The reason for stopping and starting a new iteration.\n- \u0060value\u0060: (Optional) An object mapping field names to field updates, using the same format as \u0060updateExperimentFields\u0060. These updates are applied to the new iteration before it is started.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022saveAndStartNewIteration\u0022,\n    \u0022changeJustification\u0022: \u0022Adjusting hypothesis based on early results\u0022,\n    \u0022value\u0022: {\n      \u0022hypothesis\u0022: {\n        \u0022operation\u0022: \u0022update\u0022,\n        \u0022value\u0022: \u0022Updated hypothesis text\u0022\n      }\n    }\n  }]\n}\n\u0060\u0060\u0060\n\n#### startIteration\n\nStarts a new iteration for this experiment. You must [create a new iteration](https://launchdarkly.com/docs/api/experiments/create-iteration) before calling this instruction.\n\nAn iteration may not be started until it meets the following criteria:\n\n* Its associated flag is toggled on and is not archived\n* Its \u0060randomizationUnit\u0060 is set\n* At least one of its \u0060treatments\u0060 has a non-zero \u0060allocationPercent\u0060\n\n##### Parameters\n\n- \u0060changeJustification\u0060: The reason for starting a new iteration. Required when you call \u0060startIteration\u0060 on an already running experiment, otherwise optional.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022startIteration\u0022,\n    \u0022changeJustification\u0022: \u0022It\u0027s time to start a new iteration\u0022\n  }]\n}\n\u0060\u0060\u0060\n\n#### stopIteration\n\nStops the current iteration for this experiment.\n\n##### Parameters\n\n- \u0060winningTreatmentId\u0060: The ID of the winning treatment. Treatment IDs are returned as part of the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response. They are the \u0060_id\u0060 of each element in the \u0060treatments\u0060 array.\n- \u0060winningReason\u0060: The reason for the winner\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{\n    \u0022kind\u0022: \u0022stopIteration\u0022,\n    \u0022winningTreatmentId\u0022: \u00223a548ec2-72ac-4e59-8518-5c24f5609ccf\u0022,\n    \u0022winningReason\u0022: \u0022Example reason to stop the iteration\u0022\n  }]\n}\n\u0060\u0060\u0060\n\n#### archiveExperiment\n\nArchives this experiment. Archived experiments are hidden by default in the LaunchDarkly user interface. You cannot start new iterations for archived experiments.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{ \u0022kind\u0022: \u0022archiveExperiment\u0022 }]\n}\n\u0060\u0060\u0060\n\n#### restoreExperiment\n\nRestores an archived experiment. After restoring an experiment, you can start new iterations for it again.\n\nHere\u0027s an example:\n\n\u0060\u0060\u0060json\n{\n  \u0022instructions\u0022: [{ \u0022kind\u0022: \u0022restoreExperiment\u0022 }]\n}\n\u0060\u0060\u0060\n",
         "operationId": "PatchExperiment",
         "parameters": [
           {
@@ -34483,6 +34483,142 @@
         }
       }
     },
+    "/api/v2/projects/{projectKey}/evaluations/{evaluationId}/runs/{runId}/export": {
+      "get": {
+        "tags": [
+          "AgentControl"
+        ],
+        "summary": "Export evaluation run results",
+        "description": "Download every result row of an offline evaluation run as CSV or JSONL. Each row has the dataset input, expected output, variables, metadata, the generated output, latency, token usage, and the score, verdict, and reason for each criterion. CSV has one \u0060\u003Ccriterion\u003E.verdict\u0060, \u0060\u003Ccriterion\u003E.score\u0060, and \u0060\u003Ccriterion\u003E.reason\u0060 column per criterion, and prefixes a cell that a spreadsheet would run as a formula with a \u0060\u0027\u0060 character. JSONL has one object per row, with its criteria in a \u0060criteria\u0060 list.\n\nThe response is a file download. The \u0060Content-Disposition\u0060 header names the file after the evaluation and the run, for example \u0060My evaluation run 1b2c3d4e-0000-4000-8000-000000000000.csv\u0060. A run with many rows is streamed, so a failure partway through ends the connection.",
+        "operationId": "PublicExportEvaluationRunResults",
+        "parameters": [
+          {
+            "name": "projectKey",
+            "in": "path",
+            "description": "The project key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "evaluationId",
+            "in": "path",
+            "description": "The evaluation ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "runId",
+            "in": "path",
+            "description": "The evaluation run ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "description": "The export format: \u0060csv\u0060 or \u0060jsonl\u0060. Defaults to \u0060csv\u0060.",
+            "schema": {
+              "$ref": "#/components/schemas/PublicExportEvaluationRunResultsFormatParameter"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The run results as a CSV or JSONL file",
+            "headers": {
+              "Content-Disposition": {
+                "description": "\u0060attachment\u0060, with the download filename in \u0060filename\u0060 and, percent-encoded, in \u0060filename*\u0060.",
+                "style": "simple",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "attachment; filename=\u0022My evaluation run 1b2c3d4e-0000-4000-8000-000000000000.csv\u0022; filename*=UTF-8\u0027\u0027My%20evaluation%20run%201b2c3d4e-0000-4000-8000-000000000000.csv"
+              }
+            },
+            "content": {
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                },
+                "example": "{\u0022display_index\u0022: 0, \u0022status\u0022: \u0022completed\u0022, \u0022input\u0022: \u0022What is 2\u002B2?\u0022, \u0022expected_output\u0022: \u00224\u0022, \u0022variables\u0022: null, \u0022metadata\u0022: null, \u0022generation_output\u0022: \u00224\u0022, \u0022generation_latency_ms\u0022: 812, \u0022generation_input_tokens\u0022: 14, \u0022generation_output_tokens\u0022: 3, \u0022error_code\u0022: null, \u0022error_message\u0022: null, \u0022criteria\u0022: [{\u0022criterion_type\u0022: \u0022accuracy\u0022, \u0022verdict\u0022: \u0022pass\u0022, \u0022score\u0022: 1.0, \u0022reason\u0022: \u0022The answer matches the expected output.\u0022, \u0022threshold\u0022: 0.8, \u0022input_tokens\u0022: 120, \u0022output_tokens\u0022: 40, \u0022latency_ms\u0022: 950}]}\n",
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/PublicExportEvaluationRunResults200XNdjsonResponseSchema"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                },
+                "example": "display_index,status,input,expected_output,variables,metadata,generation_output,generation_latency_ms,generation_input_tokens,generation_output_tokens,error_code,error_message,accuracy.verdict,accuracy.score,accuracy.reason\n0,completed,What is 2\u002B2?,4,,,4,812,14,3,,,pass,1.0,The answer matches the expected output.\n",
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/PublicExportEvaluationRunResults200CsvResponseSchema"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid format, evaluation ID, or run ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationRunExportError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationRunExportError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot view the project, or offline evaluations are not available to the account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationRunExportError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Evaluation or run not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationRunExportError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationRunExportError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v2/announcements": {
       "get": {
         "tags": [
@@ -43975,6 +44111,24 @@
           }
         }
       },
+      "AttributeFilterInput": {
+        "required": [
+          "key"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The attribute to slice this iteration\u0027s results by",
+            "example": "plan_tier"
+          },
+          "sourceKey": {
+            "type": "string",
+            "description": "The key of the attribute data source this attribute\u0027s values come from. Omit it for an attribute collected from flag evaluation events.",
+            "example": "warehouse-attributes"
+          }
+        }
+      },
       "Audience": {
         "required": [
           "name"
@@ -45569,8 +45723,8 @@
           "associatedContexts": {
             "type": "integer",
             "description": "Deprecated. This value is always 1.",
-            "example": 1,
-            "deprecated": true
+            "deprecated": true,
+            "example": 1
           }
         }
       },
@@ -46305,14 +46459,14 @@
           },
           "isNumeric": {
             "type": "boolean",
-            "description": "Whether the denominator aggregates a numeric value"
+            "description": "Whether the denominator aggregates a numeric value. Required."
           },
           "dataSource": {
             "$ref": "#/components/schemas/MetricDataSourceRefRep"
           },
           "unitAggregationType": {
             "type": "string",
-            "description": "How individual unit values are aggregated. One of: average, sum, count_distinct",
+            "description": "How the denominator\u0027s events are aggregated per unit. One of: average, sum, count_distinct. Required.",
             "example": "sum"
           },
           "unitAggregationField": {
@@ -47374,8 +47528,8 @@
           "includeInSnippet": {
             "type": "boolean",
             "description": "Deprecated, use \u003Ccode\u003EclientSideAvailability\u003C/code\u003E. Whether this flag should be made available to the client-side JavaScript SDK",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "clientSideAvailability": {
             "$ref": "#/components/schemas/ClientSideAvailability"
@@ -48103,8 +48257,8 @@
           "includeInSnippet": {
             "type": "boolean",
             "description": "Deprecated, use \u003Ccode\u003EclientSideAvailability\u003C/code\u003E. Whether this flag should be made available to the client-side JavaScript SDK",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "clientSideAvailability": {
             "$ref": "#/components/schemas/ClientSideAvailability"
@@ -48166,8 +48320,8 @@
               "type": "string"
             },
             "description": "Deprecated, use \u003Ccode\u003Eexperiments\u003C/code\u003E instead",
-            "example": [],
-            "deprecated": true
+            "deprecated": true,
+            "example": []
           },
           "experiments": {
             "$ref": "#/components/schemas/ExperimentInfoRep"
@@ -50318,6 +50472,29 @@
           }
         }
       },
+      "IterationAttributeFilterRep": {
+        "required": [
+          "key"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The attribute key",
+            "example": "plan_tier"
+          },
+          "sourceKey": {
+            "type": "string",
+            "description": "The key of the attribute data source this attribute\u0027s values come from. Omitted when the values come from flag evaluation events.",
+            "example": "my-attribute-data-source"
+          },
+          "sourceName": {
+            "type": "string",
+            "description": "The display name of the attribute data source",
+            "example": "Snowflake production attributes"
+          }
+        }
+      },
       "IterationInput": {
         "required": [
           "hypothesis",
@@ -50384,12 +50561,19 @@
             "items": {
               "type": "string"
             },
-            "description": "The attributes that this iteration\u0027s results can be sliced by, whose values come from flag evaluation events",
+            "description": "Deprecated, use \u003Ccode\u003EattributeFilters\u003C/code\u003E instead. The attributes that this iteration\u0027s results can be sliced by, whose values come from flag evaluation events",
+            "deprecated": true,
             "example": [
               "country",
               "device",
               "os"
             ]
+          },
+          "attributeFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttributeFilterInput"
+            }
           }
         }
       },
@@ -50473,7 +50657,8 @@
             "items": {
               "type": "string"
             },
-            "description": "The attributes this iteration slices results by, whose values come from flag evaluation events."
+            "description": "Deprecated, use \u003Ccode\u003EattributeFilters\u003C/code\u003E instead. The attributes this iteration slices results by, whose values come from flag evaluation events.",
+            "deprecated": true
           },
           "treatments": {
             "type": "array",
@@ -50505,6 +50690,13 @@
           },
           "assignmentDataSource": {
             "$ref": "#/components/schemas/IterationAssignmentDataSourceRep"
+          },
+          "attributeFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IterationAttributeFilterRep"
+            },
+            "description": "Every attribute this iteration slices results by, each naming the attribute data source its values come from. The superset of \u003Ccode\u003Eattributes\u003C/code\u003E."
           }
         }
       },
@@ -51473,10 +51665,10 @@
               "type": "string"
             },
             "description": "Deprecated, use \u003Ccode\u003EanalysisUnits\u003C/code\u003E instead.",
+            "deprecated": true,
             "example": [
               "user"
-            ],
-            "deprecated": true
+            ]
           },
           "analysisUnits": {
             "type": "array",
@@ -51528,8 +51720,8 @@
           "primary": {
             "type": "boolean",
             "description": "Deprecated, use \u003Ccode\u003EprimarySingleMetricKey\u003C/code\u003E and \u003Ccode\u003EprimaryFunnelKey\u003C/code\u003E. Whether this is a primary metric (true) or a secondary metric (false)",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "analysisUnit": {
             "type": "string",
@@ -51669,10 +51861,10 @@
               "type": "string"
             },
             "description": "Deprecated, use \u003Ccode\u003EanalysisUnits\u003C/code\u003E instead.",
+            "deprecated": true,
             "example": [
               "user"
-            ],
-            "deprecated": true
+            ]
           },
           "analysisUnits": {
             "type": "array",
@@ -51842,10 +52034,10 @@
               "type": "string"
             },
             "description": "Deprecated, use \u003Ccode\u003EanalysisUnits\u003C/code\u003E instead.",
+            "deprecated": true,
             "example": [
               "user"
-            ],
-            "deprecated": true
+            ]
           },
           "analysisUnits": {
             "type": "array",
@@ -52063,10 +52255,10 @@
               "type": "string"
             },
             "description": "Deprecated, use \u003Ccode\u003EanalysisUnits\u003C/code\u003E instead.",
+            "deprecated": true,
             "example": [
               "user"
-            ],
-            "deprecated": true
+            ]
           },
           "analysisUnits": {
             "type": "array",
@@ -68220,10 +68412,10 @@
               "type": "string"
             },
             "description": "Deprecated, use \u003Ccode\u003EanalysisUnits\u003C/code\u003E instead.",
+            "deprecated": true,
             "example": [
               "user"
-            ],
-            "deprecated": true
+            ]
           },
           "analysisUnits": {
             "type": "array",
@@ -68888,6 +69080,30 @@
         "description": "The member or team that maintains this agent graph",
         "example": {
           "kind": "kind"
+        }
+      },
+      "EvaluationRunExportError": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A machine-readable error code",
+            "example": "not_found"
+          },
+          "message": {
+            "type": "string",
+            "description": "A description of the error",
+            "example": "Evaluation run not found"
+          }
+        },
+        "description": "An error from the evaluation run results export.",
+        "example": {
+          "code": "not_found",
+          "message": "Evaluation run not found"
         }
       },
       "AnnouncementResponse": {
@@ -69827,8 +70043,8 @@
             "type": "boolean",
             "description": "Automatically apply changes that have been approved by all reviewers. This field is only applicable for approval services other than LaunchDarkly.\n",
             "nullable": true,
-            "example": true,
-            "x-omitempty": false
+            "x-omitempty": false,
+            "example": true
           },
           "serviceKind": {
             "type": "string",
@@ -69852,8 +70068,8 @@
             "type": "string",
             "description": "Optional integration configuration ID of a custom approval integration. This is an Enterprise-only feature.\n",
             "nullable": true,
-            "example": "1ef45a85-218f-4428-a8b2-a97e5f56c258",
-            "x-omitempty": false
+            "x-omitempty": false,
+            "example": "1ef45a85-218f-4428-a8b2-a97e5f56c258"
           }
         },
         "description": "Configuration that controls how changes to a resource are gated by approvals."
@@ -69883,8 +70099,8 @@
             "type": "boolean",
             "description": "Automatically apply changes that have been approved by all reviewers. This field is only applicable for approval services other than LaunchDarkly.\n",
             "nullable": true,
-            "example": true,
-            "x-omitempty": false
+            "x-omitempty": false,
+            "example": true
           },
           "bypassApprovalsForPendingChanges": {
             "type": "boolean",
@@ -69941,8 +70157,8 @@
             "type": "string",
             "description": "Optional integration configuration ID of a custom approval integration. This is an Enterprise-only feature.\n",
             "nullable": true,
-            "example": "1ef45a85-218f-4428-a8b2-a97e5f56c258",
-            "x-omitempty": false
+            "x-omitempty": false,
+            "example": "1ef45a85-218f-4428-a8b2-a97e5f56c258"
           }
         },
         "example": {
@@ -77602,6 +77818,11 @@
             "$ref": "#/components/schemas/ViewsMemberTeamSummaryRep"
           }
         },
+        "x-go-type": "reps2.MaintainerRep",
+        "x-go-type-import": {
+          "path": "github.com/launchdarkly/gonfalon/internal/reps2",
+          "name": "reps2"
+        },
         "example": {
           "kind": "member",
           "_member": {
@@ -77631,11 +77852,6 @@
             "key": "team-key-123abc"
           },
           "key": "key"
-        },
-        "x-go-type": "reps2.MaintainerRep",
-        "x-go-type-import": {
-          "path": "github.com/launchdarkly/gonfalon/internal/reps2",
-          "name": "reps2"
         }
       },
       "ExpandedAiConfig": {
@@ -77683,6 +77899,11 @@
           }
         },
         "description": "Agent config representation for Views API - contains only fields actually used by the Views service",
+        "x-go-type": "domain.ExternalAIConfigRep",
+        "x-go-type-import": {
+          "path": "github.com/launchdarkly/gonfalon/internal/ai/ai_configs/domain",
+          "name": "domain"
+        },
         "example": {
           "createdAt": 6,
           "_links": {
@@ -77705,11 +77926,6 @@
             "tags"
           ],
           "updatedAt": 5
-        },
-        "x-go-type": "domain.ExternalAIConfigRep",
-        "x-go-type-import": {
-          "path": "github.com/launchdarkly/gonfalon/internal/ai/ai_configs/domain",
-          "name": "domain"
         }
       },
       "ExpandedSegment": {
@@ -77867,6 +78083,11 @@
           }
         },
         "description": "Metric representation for Views API - contains only fields actually used by the Views service",
+        "x-go-type": "metrics.MetricExpandable",
+        "x-go-type-import": {
+          "path": "github.com/launchdarkly/gonfalon/internal/shared/metrics",
+          "name": "metrics"
+        },
         "example": {
           "_links": {
             "parent": {
@@ -77891,11 +78112,6 @@
           "_id": "_id",
           "category": "category",
           "key": "key"
-        },
-        "x-go-type": "metrics.MetricExpandable",
-        "x-go-type-import": {
-          "path": "github.com/launchdarkly/gonfalon/internal/shared/metrics",
-          "name": "metrics"
         }
       },
       "ViewsAccessRep": {
@@ -86286,10 +86502,10 @@
               "type": "string"
             },
             "description": "Deprecated, use \u003Ccode\u003EanalysisUnits\u003C/code\u003E instead.",
+            "deprecated": true,
             "example": [
               "user"
-            ],
-            "deprecated": true
+            ]
           },
           "analysisUnits": {
             "type": "array",
@@ -86737,7 +86953,8 @@
       },
       "ApprovalSettingsServiceConfigProperty": {
         "type": "object",
-        "additionalProperties": {}
+        "additionalProperties": {},
+        "example": {}
       },
       "AuditLogEntryListingRepLinksProperty": {
         "type": "object",
@@ -88713,7 +88930,8 @@
       },
       "ApprovalRequestSettingServiceConfigProperty": {
         "type": "object",
-        "description": "Arbitrary service-specific configuration"
+        "description": "Arbitrary service-specific configuration",
+        "example": {}
       },
       "ApprovalRequestSettingWithEnvsEnvironments": {
         "type": "object",
@@ -88724,7 +88942,8 @@
       },
       "ApprovalRequestSettingsPatchServiceConfigProperty": {
         "type": "object",
-        "description": "Arbitrary service-specific configuration"
+        "description": "Arbitrary service-specific configuration",
+        "example": {}
       },
       "ViewsMemberSummaryLinksProperty": {
         "type": "object",
@@ -90540,7 +90759,7 @@
           "count_distinct"
         ],
         "type": "string",
-        "description": "The method by which multiple unit event values are aggregated",
+        "description": "How events are aggregated per unit. Required for ratio metrics; defaults to average for simple metrics. For either ratio term, set unitAggregationType and isNumeric to Count (sum, false), Count distinct (count_distinct, false; also requires unitAggregationField), Sum (sum, true), or Average (average, true).",
         "example": "average",
         "x-ms-enum": {
           "name": "MetricPostUnitAggregationType",
@@ -91494,8 +91713,8 @@
         ],
         "type": "string",
         "description": "The state of the variation.\n- \u0060archived\u0060: The variation is archived. To restore it, update the variation with \u0060state\u0060 set to \u0060published\u0060.\n- \u0060published\u0060: The variation is active.\n",
-        "example": "published",
         "x-go-type": "string",
+        "example": "published",
         "x-ms-enum": {
           "name": "AiConfigVariationState",
           "modelAsString": false,
@@ -91518,8 +91737,8 @@
         ],
         "type": "string",
         "description": "The state to move the variation to. Omit this field to keep the current state.\n- \u0060archived\u0060: Archive a published variation. You cannot archive a variation that is already archived. You also cannot archive the only variation of an agent config. An agent config itself cannot be archived.\n- \u0060published\u0060: Restore an archived variation. You cannot publish a variation that is already published.\n",
-        "example": "archived",
         "x-go-type": "string",
+        "example": "archived",
         "x-ms-enum": {
           "name": "AiConfigVariationPatchState",
           "modelAsString": false,
@@ -91816,12 +92035,12 @@
         ],
         "type": "string",
         "description": "The severity of the announcement",
-        "example": "warning",
         "x-enumNames": [
           "Informational",
           "Warning",
           "Critical"
         ],
+        "example": "warning",
         "x-ms-enum": {
           "name": "CreateAnnouncementBodySeverity",
           "modelAsString": false,
@@ -92551,6 +92770,27 @@
             {
               "value": "beta",
               "name": "Beta"
+            }
+          ]
+        }
+      },
+      "PublicExportEvaluationRunResultsFormatParameter": {
+        "enum": [
+          "csv",
+          "jsonl"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PublicExportEvaluationRunResultsFormatParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "csv",
+              "name": "Csv"
+            },
+            {
+              "value": "jsonl",
+              "name": "Jsonl"
             }
           ]
         }
@@ -93546,6 +93786,12 @@
     "ApprovalRequestServiceKind": {
       "type": "string"
     },
+    "AttributeFilterInputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/AttributeFilterInput"
+      }
+    },
     "AudienceStatus": {
       "type": "string"
     },
@@ -93996,10 +94242,10 @@
             "type": "string"
           },
           "description": "Deprecated, use \u003Ccode\u003EanalysisUnits\u003C/code\u003E instead.",
+          "deprecated": true,
           "example": [
             "user"
-          ],
-          "deprecated": true
+          ]
         },
         "analysisUnits": {
           "type": "array",
@@ -94418,7 +94664,8 @@
     },
     "ApprovalSettingsServiceConfig": {
       "type": "object",
-      "additionalProperties": {}
+      "additionalProperties": {},
+      "example": {}
     },
     "AuditLogEntryListingRepLinks": {
       "type": "object",
@@ -96151,11 +96398,13 @@
     },
     "ApprovalRequestSettingServiceConfig": {
       "type": "object",
-      "description": "Arbitrary service-specific configuration"
+      "description": "Arbitrary service-specific configuration",
+      "example": {}
     },
     "ApprovalRequestSettingsPatchServiceConfig": {
       "type": "object",
-      "description": "Arbitrary service-specific configuration"
+      "description": "Arbitrary service-specific configuration",
+      "example": {}
     },
     "ViewsMemberSummaryLinks": {
       "type": "object",
@@ -96433,9 +96682,21 @@
         "$ref": "#/components/schemas/ModelConfig"
       }
     },
+    "PublicExportEvaluationRunResults200XNdjsonResponse": {
+      "type": "string"
+    },
+    "PublicExportEvaluationRunResults200CsvResponse": {
+      "type": "string"
+    },
     "ExamplePayload": {
       "type": "object",
       "description": "Placeholder schema for path example refs"
+    },
+    "PublicExportEvaluationRunResults200XNdjsonResponseSchema": {
+      "type": "string"
+    },
+    "PublicExportEvaluationRunResults200CsvResponseSchema": {
+      "type": "string"
     },
     "InstructionsItem": {
       "type": "object",
