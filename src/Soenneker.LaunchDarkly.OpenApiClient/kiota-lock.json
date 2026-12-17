@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "52A6525031EB1761F318A0594B106106E910BDC217BDC9B5A3BBAEAE038615C4B77B94027148FD9E3C754672D73E2402524967FEF0BD6C02578B0AA3CAD41CB4",
+  "descriptionHash": "685F652CBF74170DFE2D835BA6525115DE9717A9BB1DC08682EABD31E52E0EDF4781E59F57F337E2B70A47F243120E0CDF6ADD8F3C0DF204EDEEC0E607CC7486",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "LaunchDarklyOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.LaunchDarkly.OpenApiClient",

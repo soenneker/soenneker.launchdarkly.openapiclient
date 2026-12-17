@@ -34,7 +34,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Usage.ServiceConnections
         {
         }
         /// <summary>
-        /// Get a time series array showing the number of service connection minutes from your account. The supported granularity varies by aggregation type. The maximum time range is 365 days.
+        /// Get a time series of your account&apos;s usage in service connections (SCs). The API divides connection minutes by 43,800 to calculate SCs. For example, one connection open for an hour contributes approximately 0.00137 SCs (60 / 43,800). The maximum time range is 7 days for hourly data, 62 days for daily data, and 365 days for monthly data.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.LaunchDarkly.OpenApiClient.Models.SeriesListRepFloat"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -69,7 +69,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Usage.ServiceConnections
             return await RequestAdapter.SendAsync<global::Soenneker.LaunchDarkly.OpenApiClient.Models.SeriesListRepFloat>(requestInfo, global::Soenneker.LaunchDarkly.OpenApiClient.Models.SeriesListRepFloat.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a time series array showing the number of service connection minutes from your account. The supported granularity varies by aggregation type. The maximum time range is 365 days.
+        /// Get a time series of your account&apos;s usage in service connections (SCs). The API divides connection minutes by 43,800 to calculate SCs. For example, one connection open for an hour contributes approximately 0.00137 SCs (60 / 43,800). The maximum time range is 7 days for hourly data, 62 days for daily data, and 365 days for monthly data.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -97,7 +97,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Usage.ServiceConnections
             return new global::Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Usage.ServiceConnections.ServiceConnectionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get a time series array showing the number of service connection minutes from your account. The supported granularity varies by aggregation type. The maximum time range is 365 days.
+        /// Get a time series of your account&apos;s usage in service connections (SCs). The API divides connection minutes by 43,800 to calculate SCs. For example, one connection open for an hour contributes approximately 0.00137 SCs (60 / 43,800). The maximum time range is 7 days for hourly data, 62 days for daily data, and 365 days for monthly data.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ServiceConnectionsRequestBuilderGetQueryParameters 
