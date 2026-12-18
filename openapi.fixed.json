@@ -59966,6 +59966,12 @@
             "format": "double",
             "example": 0.00000125
           },
+          "costPerCacheCreationInputToken": {
+            "type": "number",
+            "description": "Cost per input token written to the prompt cache in USD",
+            "format": "double",
+            "example": 0.00000625
+          },
           "isRestricted": {
             "type": "boolean",
             "description": "Whether the model is on the project\u0027s restricted list. Config variations cannot select a restricted model. To change this, use the add or remove restricted models endpoints."
@@ -59977,6 +59983,7 @@
         },
         "example": {
           "costPerOutputToken": 0.00004,
+          "costPerCacheCreationInputToken": 0.00000625,
           "_maintainer": {
             "kind": "kind"
           },
@@ -60137,6 +60144,7 @@
           "items": [
             {
               "costPerOutputToken": 0.00004,
+              "costPerCacheCreationInputToken": 0.00000625,
               "_maintainer": {
                 "kind": "kind"
               },
@@ -60249,6 +60257,7 @@
             },
             {
               "costPerOutputToken": 0.00004,
+              "costPerCacheCreationInputToken": 0.00000625,
               "_maintainer": {
                 "kind": "kind"
               },

@@ -19,6 +19,8 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("_access") is null) { _explicitNullValueAccess = default!; _explicitNullProperties?.Remove("_access"); }
             else if (parseNode.GetChildNode("_access") is { } nullNodeAccess && nullNodeAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Access = null;
+            if (parseNode.GetChildNode("costPerCacheCreationInputToken") is null) { _explicitNullValueCostPerCacheCreationInputToken = default!; _explicitNullProperties?.Remove("costPerCacheCreationInputToken"); }
+            else if (parseNode.GetChildNode("costPerCacheCreationInputToken") is { } nullNodeCostPerCacheCreationInputToken && nullNodeCostPerCacheCreationInputToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CostPerCacheCreationInputToken = null;
             if (parseNode.GetChildNode("costPerCachedInputToken") is null) { _explicitNullValueCostPerCachedInputToken = default!; _explicitNullProperties?.Remove("costPerCachedInputToken"); }
             else if (parseNode.GetChildNode("costPerCachedInputToken") is { } nullNodeCostPerCachedInputToken && nullNodeCostPerCachedInputToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CostPerCachedInputToken = null;
             if (parseNode.GetChildNode("costPerInputToken") is null) { _explicitNullValueCostPerInputToken = default!; _explicitNullProperties?.Remove("costPerInputToken"); }
@@ -65,6 +67,9 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Cost per input token written to the prompt cache in USD</summary>
+        public double? CostPerCacheCreationInputToken { get => _explicitNullValueCostPerCacheCreationInputToken; set { _explicitNullValueCostPerCacheCreationInputToken = value; AdditionalData?.Remove("costPerCacheCreationInputToken"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("costPerCacheCreationInputToken"); else _explicitNullProperties?.Remove("costPerCacheCreationInputToken"); } }
+        private double? _explicitNullValueCostPerCacheCreationInputToken = default!;
         /// <summary>Cost per cached input token in USD</summary>
         public double? CostPerCachedInputToken { get => _explicitNullValueCostPerCachedInputToken; set { _explicitNullValueCostPerCachedInputToken = value; AdditionalData?.Remove("costPerCachedInputToken"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("costPerCachedInputToken"); else _explicitNullProperties?.Remove("costPerCachedInputToken"); } }
         private double? _explicitNullValueCostPerCachedInputToken = default!;
@@ -199,9 +204,10 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "_access", n => { Access = n.GetObjectValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AiConfigsAccess>(global::Soenneker.LaunchDarkly.OpenApiClient.Models.AiConfigsAccess.CreateFromDiscriminatorValue); } },
+                { "costPerCacheCreationInputToken", n => { CostPerCacheCreationInputToken = n.GetDoubleValue(); } },
                 { "costPerCachedInputToken", n => { CostPerCachedInputToken = n.GetDoubleValue(); } },
                 { "costPerInputToken", n => { CostPerInputToken = n.GetDoubleValue(); } },
                 { "costPerOutputToken", n => { CostPerOutputToken = n.GetDoubleValue(); } },
@@ -228,6 +234,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.AiConfigsAccess>("_access", Access);
+            writer.WriteDoubleValue("costPerCacheCreationInputToken", CostPerCacheCreationInputToken);
             writer.WriteDoubleValue("costPerCachedInputToken", CostPerCachedInputToken);
             writer.WriteDoubleValue("costPerInputToken", CostPerInputToken);
             writer.WriteDoubleValue("costPerOutputToken", CostPerOutputToken);
