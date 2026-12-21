@@ -19,6 +19,8 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("alertId") is null) { _explicitNullValueAlertId = default!; _explicitNullProperties?.Remove("alertId"); }
             else if (parseNode.GetChildNode("alertId") is { } nullNodeAlertId && nullNodeAlertId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AlertId = null;
+            if (parseNode.GetChildNode("groupByValues") is null) { _explicitNullValueGroupByValues = default!; _explicitNullProperties?.Remove("groupByValues"); }
+            else if (parseNode.GetChildNode("groupByValues") is { } nullNodeGroupByValues && nullNodeGroupByValues.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GroupByValues = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
         }
@@ -28,6 +30,16 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         /// <summary>The alertId property</summary>
         public int? AlertId { get => _explicitNullValueAlertId; set { _explicitNullValueAlertId = value; AdditionalData?.Remove("alertId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alertId"); else _explicitNullProperties?.Remove("alertId"); } }
         private int? _explicitNullValueAlertId = default!;
+        /// <summary>Optional list of alert group-by values that can fire this trigger. When omitted or empty, all groups fire the trigger.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? GroupByValues { get => _explicitNullValueGroupByValues; set { _explicitNullValueGroupByValues = value; AdditionalData?.Remove("groupByValues"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("groupByValues"); else _explicitNullProperties?.Remove("groupByValues"); } }
+        private List<string>? _explicitNullValueGroupByValues = default!;
+#nullable restore
+#else
+        public List<string> GroupByValues { get => _explicitNullValueGroupByValues; set { _explicitNullValueGroupByValues = value; AdditionalData?.Remove("groupByValues"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("groupByValues"); else _explicitNullProperties?.Remove("groupByValues"); } }
+        private List<string> _explicitNullValueGroupByValues = default!;
+#endif
         /// <summary>The type property</summary>
         public global::Soenneker.LaunchDarkly.OpenApiClient.Models.ObservabilityAlertType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.LaunchDarkly.OpenApiClient.Models.ObservabilityAlertType? _explicitNullValueType = default!;
@@ -57,6 +69,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "alertId", n => { AlertId = n.GetIntValue(); } },
+                { "groupByValues", n => { GroupByValues = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.ObservabilityAlertType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
             };
         }
@@ -68,6 +81,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("alertId", AlertId);
+            writer.WriteCollectionOfPrimitiveValues<string>("groupByValues", GroupByValues);
             writer.WriteEnumValue<global::Soenneker.LaunchDarkly.OpenApiClient.Models.ObservabilityAlertType>("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
