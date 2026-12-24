@@ -76,7 +76,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Tokens
             return await RequestAdapter.SendAsync<global::Soenneker.LaunchDarkly.OpenApiClient.Models.Tokens>(requestInfo, global::Soenneker.LaunchDarkly.OpenApiClient.Models.Tokens.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new access token.
+        /// Create a new access token. If you omit both `expiry` and `neverExpires`, the token gets the account&apos;s default expiry for its token type. If there is no default but there is a maximum, the token gets the maximum. If neither is set, the token does not expire. If a maximum is set, `neverExpires` and any `expiry` beyond the maximum are rejected. In the LaunchDarkly UI, the Create and Clone forms preselect 30 days when neither a default nor a maximum is set. To get that lifetime from the API, send `expiry` explicitly.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.LaunchDarkly.OpenApiClient.Models.Token"/></returns>
         /// <param name="body">The request body</param>
@@ -128,7 +128,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Tokens
             return requestInfo;
         }
         /// <summary>
-        /// Create a new access token.
+        /// Create a new access token. If you omit both `expiry` and `neverExpires`, the token gets the account&apos;s default expiry for its token type. If there is no default but there is a maximum, the token gets the maximum. If neither is set, the token does not expire. If a maximum is set, `neverExpires` and any `expiry` beyond the maximum are rejected. In the LaunchDarkly UI, the Create and Clone forms preselect 30 days when neither a default nor a maximum is set. To get that lifetime from the API, send `expiry` explicitly.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -85,7 +85,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>Set to true to create a token that does not expire, instead of one that gets the account&apos;s default expiry. Cannot be combined with expiry. Rejected when the account requires tokens of this type to expire.</summary>
+        /// <summary>Set to true to create a token that does not expire, instead of one that gets the account&apos;s default or maximum expiry. Cannot be combined with expiry. Rejected when a maximum expiry is set for this token type.</summary>
         public bool? NeverExpires { get => _explicitNullValueNeverExpires; set { _explicitNullValueNeverExpires = value; AdditionalData?.Remove("neverExpires"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("neverExpires"); else _explicitNullProperties?.Remove("neverExpires"); } }
         private bool? _explicitNullValueNeverExpires = default!;
         /// <summary>Base role for the token</summary>

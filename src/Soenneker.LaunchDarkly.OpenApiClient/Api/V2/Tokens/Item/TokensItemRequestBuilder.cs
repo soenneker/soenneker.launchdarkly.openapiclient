@@ -102,7 +102,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Tokens.Item
             return await RequestAdapter.SendAsync<global::Soenneker.LaunchDarkly.OpenApiClient.Models.Token>(requestInfo, global::Soenneker.LaunchDarkly.OpenApiClient.Models.Token.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an access token&apos;s settings. Updating an access token uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates).
+        /// Update an access token&apos;s settings. Updating an access token uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). &lt;br /&gt;&lt;br /&gt;Changing `expiry` requires the `updateAccessTokenExpiry` action.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.LaunchDarkly.OpenApiClient.Models.Token"/></returns>
         /// <param name="body">The request body</param>
@@ -179,7 +179,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClient.Api.V2.Tokens.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update an access token&apos;s settings. Updating an access token uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates).
+        /// Update an access token&apos;s settings. Updating an access token uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). &lt;br /&gt;&lt;br /&gt;Changing `expiry` requires the `updateAccessTokenExpiry` action.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
